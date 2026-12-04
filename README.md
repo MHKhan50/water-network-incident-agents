@@ -45,3 +45,7 @@ All data are fictional. No real locations, people, water-quality readings, or ut
 
 ## Repository
 Suggested GitHub repository: `aquasentinel-agenticops`
+
+## Status
+
+Version 0.1.0, research prototype. 6 tests pass. Incidents are synthetic; urgency scores are transparent rules, not calibrated predictions.

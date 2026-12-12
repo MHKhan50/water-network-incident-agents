@@ -37,6 +37,15 @@ aquasentinel demo
 aquasentinel benchmark --output reports/benchmark.json
 ```
 
+## Real-data study: leak detection on BattLeDIM (in progress)
+
+`leak_study/battledim_study.py` tests leak detectors on the real SCADA data of the L-Town benchmark (BattLeDIM 2020;
+Vrachimis et al.; Zenodo 4017659, CC BY 4.0; downloaded at run time, not redistributed). Each day is summarised by
+its 02:00-05:00 night flows and pressures. Detectors: night inflow, a ridge model of night pressures, and the two
+combined. Baselines: fitted once on December 2018 (frozen), or refitted every week on the last 14, 28 or 56 days
+without labels. A 2019 leak counts as found if an alarm (2 days above the baseline's 99th percentile) fires within
+30 days of its start. Kaggle CPU notebook: `notebooks/battledim_leak_cpu.ipynb`. Results will be added here.
+
 ## Research direction
 Study multi-agent coordination under scarce crew capacity, evidence uncertainty, public-health hazards, and equity constraints. The protocol in `docs/RESEARCH_PROTOCOL.md` defines baseline comparisons and evaluation metrics.
 

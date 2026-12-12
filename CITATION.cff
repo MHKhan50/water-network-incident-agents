@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Leak alarms on the BattLeDIM water network: detection rates against a chance control"
+abstract: "Night-flow and night-pressure leak detectors, fitted once or refitted weekly, tested on the real 2019 SCADA data of the BattLeDIM L-Town benchmark. Counted naively they find 95-100% of new leaks within 30 days, but alarms moved at random in time find almost as many; only refitted combined detectors beat chance, weakly, within 7 days. Includes a synthetic multi-agent incident-triage prototype."
+version: 0.1.0
+date-released: 2026-12-12
+type: software
+license: MIT
+repository-code: "https://github.com/MHKhan50/water-network-incident-agents"
+authors:
+  - family-names: Hussain
+    given-names: Muzammal
+    affiliation: "Independent researcher, Glasgow, United Kingdom"
+    orcid: "https://orcid.org/0009-0001-2570-5686"
+keywords:
+  - leak detection
+  - water distribution networks
+  - BattLeDIM
+  - anomaly detection
+  - evaluation

@@ -269,11 +269,16 @@ def run(P, F, leaks19, out: str) -> dict:
 
 
 def main():
+    global NIGHT, Q, PERSIST
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="battledim_data")
     ap.add_argument("--out", default="leak_study/results")
     ap.add_argument("--no-download", action="store_true")
+    ap.add_argument("--night", type=int, nargs=2, default=list(NIGHT), help="night hours [start, end)")
+    ap.add_argument("--quantile", type=float, default=Q)
+    ap.add_argument("--persist", type=int, default=PERSIST)
     a = ap.parse_args()
+    NIGHT, Q, PERSIST = tuple(a.night), a.quantile, a.persist
     if not a.no_download:
         download(a.data)
     P, F, L = load(a.data)

@@ -1,0 +1,2535 @@
+{
+ "design": {
+  "night_hours": [
+   0,
+   3
+  ],
+  "quantile": 0.99,
+  "persist_days": 2,
+  "match_days": 30,
+  "refit_every_days": 7,
+  "windows": [
+   14,
+   28,
+   56
+  ],
+  "pressure_sensors": 33,
+  "flow_meters": 3
+ },
+ "leaks_2019": {
+  "total": 23,
+  "pre_existing": 4,
+  "new": 19,
+  "abrupt_new": 9
+ },
+ "results": {
+  "frozen|mnf": {
+   "events": 19,
+   "detected": 17,
+   "detection_rate": 0.8947368421052632,
+   "detection_ci": [
+    0.686054495051583,
+    0.9706420586049034
+   ],
+   "median_delay_days": 4.0,
+   "median_leak_flow_at_detection_m3h": 5.361736111111111,
+   "onsets": 37,
+   "false_onsets": 22,
+   "false_onsets_per_month": 1.8347397260273974,
+   "by_group": {
+    "abrupt": {
+     "n": 9,
+     "detected": 8
+    },
+    "incipient": {
+     "n": 10,
+     "detected": 9
+    },
+    "small": {
+     "n": 6,
+     "detected": 5
+    },
+    "medium": {
+     "n": 7,
+     "detected": 7
+    },
+    "large": {
+     "n": 6,
+     "detected": 5
+    }
+   },
+   "per_event": [
+    {
+     "pipe": "p123",
+     "start": "2019-09-15 15:40:00",
+     "kind": "incipient",
+     "peak_m3h": 9.19,
+     "detected": 1,
+     "delay_d": 16.0,
+     "flow_at_det": 0.47458333333333336
+    },
+    {
+     "pipe": "p142",
+     "start": "2019-06-12 19:55:00",
+     "kind": "abrupt",
+     "peak_m3h": 27.04,
+     "detected": 1,
+     "delay_d": 3.0,
+     "flow_at_det": 26.550104166666664
+    },
+    {
+     "pipe": "p193",
+     "start": "2019-05-20 21:55:00",
+     "kind": "incipient",
+     "peak_m3h": 10.36,
+     "detected": 1,
+     "delay_d": 4.0,
+     "flow_at_det": 0.05909722222222223
+    },
+    {
+     "pipe": "p277",
+     "start": "2019-06-01 19:40:00",
+     "kind": "incipient",
+     "peak_m3h": 7.36,
+     "detected": 1,
+     "delay_d": 0.0,
+     "flow_at_det": 0.0018055555555555557
+    },
+    {
+     "pipe": "p280",
+     "start": "2019-02-10 13:05:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.26,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p331",
+     "start": "2019-04-20 10:10:00",
+     "kind": "abrupt",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 1.0,
+     "flow_at_det": 10.64923611111111
+    },
+    {
+     "pipe": "p426",
+     "start": "2019-10-25 13:25:00",
+     "kind": "abrupt",
+     "peak_m3h": 13.56,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 13.262465277777778
+    },
+    {
+     "pipe": "p455",
+     "start": "2019-10-05 03:35:00",
+     "kind": "incipient",
+     "peak_m3h": 11.05,
+     "detected": 1,
+     "delay_d": 3.0,
+     "flow_at_det": 0.049097222222222216
+    },
+    {
+     "pipe": "p514",
+     "start": "2019-04-02 20:40:00",
+     "kind": "abrupt",
+     "peak_m3h": 15.58,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 15.455520833333335
+    },
+    {
+     "pipe": "p523",
+     "start": "2019-01-15 23:00:00",
+     "kind": "abrupt",
+     "peak_m3h": 28.39,
+     "detected": 1,
+     "delay_d": 5.0,
+     "flow_at_det": 28.202777777777776
+    },
+    {
+     "pipe": "p586",
+     "start": "2019-07-27 02:55:00",
+     "kind": "incipient",
+     "peak_m3h": 20.52,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p653",
+     "start": "2019-03-04 08:40:00",
+     "kind": "incipient",
+     "peak_m3h": 18.28,
+     "detected": 1,
+     "delay_d": 27.0,
+     "flow_at_det": 5.86
+    },
+    {
+     "pipe": "p680",
+     "start": "2019-07-10 08:45:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.37,
+     "detected": 1,
+     "delay_d": 3.0,
+     "flow_at_det": 5.361736111111111
+    },
+    {
+     "pipe": "p710",
+     "start": "2019-03-24 14:15:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.58,
+     "detected": 1,
+     "delay_d": 7.0,
+     "flow_at_det": 5.521249999999999
+    },
+    {
+     "pipe": "p721",
+     "start": "2019-08-03 03:20:00",
+     "kind": "incipient",
+     "peak_m3h": 13.18,
+     "detected": 1,
+     "delay_d": 24.0,
+     "flow_at_det": 3.0805555555555553
+    },
+    {
+     "pipe": "p762",
+     "start": "2019-10-10 09:40:00",
+     "kind": "incipient",
+     "peak_m3h": 15.71,
+     "detected": 1,
+     "delay_d": 10.0,
+     "flow_at_det": 0.6418402777777777
+    },
+    {
+     "pipe": "p800",
+     "start": "2019-08-16 22:05:00",
+     "kind": "incipient",
+     "peak_m3h": 21.95,
+     "detected": 1,
+     "delay_d": 11.0,
+     "flow_at_det": 5.239444444444445
+    },
+    {
+     "pipe": "p827",
+     "start": "2019-01-24 18:30:00",
+     "kind": "abrupt",
+     "peak_m3h": 26.46,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 26.200868055555556
+    },
+    {
+     "pipe": "p879",
+     "start": "2019-11-21 09:15:00",
+     "kind": "incipient",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 13.0,
+     "flow_at_det": 1.2450694444444441
+    }
+   ]
+  },
+  "frozen|pressure": {
+   "events": 19,
+   "detected": 3,
+   "detection_rate": 0.15789473684210525,
+   "detection_ci": [
+    0.055203710399278266,
+    0.3756592764317668
+   ],
+   "median_delay_days": 3.0,
+   "median_leak_flow_at_detection_m3h": 5.178958333333333,
+   "onsets": 8,
+   "false_onsets": 5,
+   "false_onsets_per_month": 0.41698630136986303,
+   "by_group": {
+    "abrupt": {
+     "n": 9,
+     "detected": 2
+    },
+    "incipient": {
+     "n": 10,
+     "detected": 1
+    },
+    "small": {
+     "n": 6,
+     "detected": 1
+    },
+    "medium": {
+     "n": 7,
+     "detected": 0
+    },
+    "large": {
+     "n": 6,
+     "detected": 2
+    }
+   },
+   "per_event": [
+    {
+     "pipe": "p123",
+     "start": "2019-09-15 15:40:00",
+     "kind": "incipient",
+     "peak_m3h": 9.19,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p142",
+     "start": "2019-06-12 19:55:00",
+     "kind": "abrupt",
+     "peak_m3h": 27.04,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p193",
+     "start": "2019-05-20 21:55:00",
+     "kind": "incipient",
+     "peak_m3h": 10.36,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p277",
+     "start": "2019-06-01 19:40:00",
+     "kind": "incipient",
+     "peak_m3h": 7.36,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p280",
+     "start": "2019-02-10 13:05:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.26,
+     "detected": 1,
+     "delay_d": 3.0,
+     "flow_at_det": 5.178958333333333
+    },
+    {
+     "pipe": "p331",
+     "start": "2019-04-20 10:10:00",
+     "kind": "abrupt",
+     "peak_m3h": 10.93,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p426",
+     "start": "2019-10-25 13:25:00",
+     "kind": "abrupt",
+     "peak_m3h": 13.56,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p455",
+     "start": "2019-10-05 03:35:00",
+     "kind": "incipient",
+     "peak_m3h": 11.05,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p514",
+     "start": "2019-04-02 20:40:00",
+     "kind": "abrupt",
+     "peak_m3h": 15.58,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p523",
+     "start": "2019-01-15 23:00:00",
+     "kind": "abrupt",
+     "peak_m3h": 28.39,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 28.188159722222224
+    },
+    {
+     "pipe": "p586",
+     "start": "2019-07-27 02:55:00",
+     "kind": "incipient",
+     "peak_m3h": 20.52,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p653",
+     "start": "2019-03-04 08:40:00",
+     "kind": "incipient",
+     "peak_m3h": 18.28,
+     "detected": 1,
+     "delay_d": 5.0,
+     "flow_at_det": 0.2664930555555556
+    },
+    {
+     "pipe": "p680",
+     "start": "2019-07-10 08:45:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.37,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p710",
+     "start": "2019-03-24 14:15:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.58,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p721",
+     "start": "2019-08-03 03:20:00",
+     "kind": "incipient",
+     "peak_m3h": 13.18,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p762",
+     "start": "2019-10-10 09:40:00",
+     "kind": "incipient",
+     "peak_m3h": 15.71,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p800",
+     "start": "2019-08-16 22:05:00",
+     "kind": "incipient",
+     "peak_m3h": 21.95,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p827",
+     "start": "2019-01-24 18:30:00",
+     "kind": "abrupt",
+     "peak_m3h": 26.46,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p879",
+     "start": "2019-11-21 09:15:00",
+     "kind": "incipient",
+     "peak_m3h": 10.93,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    }
+   ]
+  },
+  "frozen|combined": {
+   "events": 19,
+   "detected": 3,
+   "detection_rate": 0.15789473684210525,
+   "detection_ci": [
+    0.055203710399278266,
+    0.3756592764317668
+   ],
+   "median_delay_days": 3.0,
+   "median_leak_flow_at_detection_m3h": 5.178958333333333,
+   "onsets": 8,
+   "false_onsets": 5,
+   "false_onsets_per_month": 0.41698630136986303,
+   "by_group": {
+    "abrupt": {
+     "n": 9,
+     "detected": 2
+    },
+    "incipient": {
+     "n": 10,
+     "detected": 1
+    },
+    "small": {
+     "n": 6,
+     "detected": 1
+    },
+    "medium": {
+     "n": 7,
+     "detected": 0
+    },
+    "large": {
+     "n": 6,
+     "detected": 2
+    }
+   },
+   "per_event": [
+    {
+     "pipe": "p123",
+     "start": "2019-09-15 15:40:00",
+     "kind": "incipient",
+     "peak_m3h": 9.19,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p142",
+     "start": "2019-06-12 19:55:00",
+     "kind": "abrupt",
+     "peak_m3h": 27.04,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p193",
+     "start": "2019-05-20 21:55:00",
+     "kind": "incipient",
+     "peak_m3h": 10.36,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p277",
+     "start": "2019-06-01 19:40:00",
+     "kind": "incipient",
+     "peak_m3h": 7.36,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p280",
+     "start": "2019-02-10 13:05:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.26,
+     "detected": 1,
+     "delay_d": 3.0,
+     "flow_at_det": 5.178958333333333
+    },
+    {
+     "pipe": "p331",
+     "start": "2019-04-20 10:10:00",
+     "kind": "abrupt",
+     "peak_m3h": 10.93,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p426",
+     "start": "2019-10-25 13:25:00",
+     "kind": "abrupt",
+     "peak_m3h": 13.56,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p455",
+     "start": "2019-10-05 03:35:00",
+     "kind": "incipient",
+     "peak_m3h": 11.05,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p514",
+     "start": "2019-04-02 20:40:00",
+     "kind": "abrupt",
+     "peak_m3h": 15.58,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p523",
+     "start": "2019-01-15 23:00:00",
+     "kind": "abrupt",
+     "peak_m3h": 28.39,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 28.188159722222224
+    },
+    {
+     "pipe": "p586",
+     "start": "2019-07-27 02:55:00",
+     "kind": "incipient",
+     "peak_m3h": 20.52,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p653",
+     "start": "2019-03-04 08:40:00",
+     "kind": "incipient",
+     "peak_m3h": 18.28,
+     "detected": 1,
+     "delay_d": 6.0,
+     "flow_at_det": 0.3635763888888889
+    },
+    {
+     "pipe": "p680",
+     "start": "2019-07-10 08:45:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.37,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p710",
+     "start": "2019-03-24 14:15:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.58,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p721",
+     "start": "2019-08-03 03:20:00",
+     "kind": "incipient",
+     "peak_m3h": 13.18,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p762",
+     "start": "2019-10-10 09:40:00",
+     "kind": "incipient",
+     "peak_m3h": 15.71,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p800",
+     "start": "2019-08-16 22:05:00",
+     "kind": "incipient",
+     "peak_m3h": 21.95,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p827",
+     "start": "2019-01-24 18:30:00",
+     "kind": "abrupt",
+     "peak_m3h": 26.46,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p879",
+     "start": "2019-11-21 09:15:00",
+     "kind": "incipient",
+     "peak_m3h": 10.93,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    }
+   ]
+  },
+  "rolling-14|mnf": {
+   "events": 19,
+   "detected": 15,
+   "detection_rate": 0.7894736842105263,
+   "detection_ci": [
+    0.5666528575973392,
+    0.9149246150840843
+   ],
+   "median_delay_days": 16.0,
+   "median_leak_flow_at_detection_m3h": 5.86,
+   "onsets": 11,
+   "false_onsets": 3,
+   "false_onsets_per_month": 0.25019178082191784,
+   "by_group": {
+    "abrupt": {
+     "n": 9,
+     "detected": 8
+    },
+    "incipient": {
+     "n": 10,
+     "detected": 7
+    },
+    "small": {
+     "n": 6,
+     "detected": 4
+    },
+    "medium": {
+     "n": 7,
+     "detected": 6
+    },
+    "large": {
+     "n": 6,
+     "detected": 5
+    }
+   },
+   "per_event": [
+    {
+     "pipe": "p123",
+     "start": "2019-09-15 15:40:00",
+     "kind": "incipient",
+     "peak_m3h": 9.19,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p142",
+     "start": "2019-06-12 19:55:00",
+     "kind": "abrupt",
+     "peak_m3h": 27.04,
+     "detected": 1,
+     "delay_d": 3.0,
+     "flow_at_det": 26.550104166666664
+    },
+    {
+     "pipe": "p193",
+     "start": "2019-05-20 21:55:00",
+     "kind": "incipient",
+     "peak_m3h": 10.36,
+     "detected": 1,
+     "delay_d": 26.0,
+     "flow_at_det": 1.6869791666666665
+    },
+    {
+     "pipe": "p277",
+     "start": "2019-06-01 19:40:00",
+     "kind": "incipient",
+     "peak_m3h": 7.36,
+     "detected": 1,
+     "delay_d": 14.0,
+     "flow_at_det": 0.33423611111111107
+    },
+    {
+     "pipe": "p280",
+     "start": "2019-02-10 13:05:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.26,
+     "detected": 1,
+     "delay_d": 20.0,
+     "flow_at_det": 5.192847222222222
+    },
+    {
+     "pipe": "p331",
+     "start": "2019-04-20 10:10:00",
+     "kind": "abrupt",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 1.0,
+     "flow_at_det": 10.64923611111111
+    },
+    {
+     "pipe": "p426",
+     "start": "2019-10-25 13:25:00",
+     "kind": "abrupt",
+     "peak_m3h": 13.56,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 13.262465277777778
+    },
+    {
+     "pipe": "p455",
+     "start": "2019-10-05 03:35:00",
+     "kind": "incipient",
+     "peak_m3h": 11.05,
+     "detected": 1,
+     "delay_d": 22.0,
+     "flow_at_det": 1.1579861111111112
+    },
+    {
+     "pipe": "p514",
+     "start": "2019-04-02 20:40:00",
+     "kind": "abrupt",
+     "peak_m3h": 15.58,
+     "detected": 1,
+     "delay_d": 19.0,
+     "flow_at_det": 15.442847222222225
+    },
+    {
+     "pipe": "p523",
+     "start": "2019-01-15 23:00:00",
+     "kind": "abrupt",
+     "peak_m3h": 28.39,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 28.188159722222224
+    },
+    {
+     "pipe": "p586",
+     "start": "2019-07-27 02:55:00",
+     "kind": "incipient",
+     "peak_m3h": 20.52,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p653",
+     "start": "2019-03-04 08:40:00",
+     "kind": "incipient",
+     "peak_m3h": 18.28,
+     "detected": 1,
+     "delay_d": 27.0,
+     "flow_at_det": 5.86
+    },
+    {
+     "pipe": "p680",
+     "start": "2019-07-10 08:45:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.37,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p710",
+     "start": "2019-03-24 14:15:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.58,
+     "detected": 1,
+     "delay_d": 7.0,
+     "flow_at_det": 5.521249999999999
+    },
+    {
+     "pipe": "p721",
+     "start": "2019-08-03 03:20:00",
+     "kind": "incipient",
+     "peak_m3h": 13.18,
+     "detected": 1,
+     "delay_d": 29.0,
+     "flow_at_det": 4.409027777777778
+    },
+    {
+     "pipe": "p762",
+     "start": "2019-10-10 09:40:00",
+     "kind": "incipient",
+     "peak_m3h": 15.71,
+     "detected": 1,
+     "delay_d": 17.0,
+     "flow_at_det": 1.7049305555555554
+    },
+    {
+     "pipe": "p800",
+     "start": "2019-08-16 22:05:00",
+     "kind": "incipient",
+     "peak_m3h": 21.95,
+     "detected": 1,
+     "delay_d": 16.0,
+     "flow_at_det": 11.109583333333333
+    },
+    {
+     "pipe": "p827",
+     "start": "2019-01-24 18:30:00",
+     "kind": "abrupt",
+     "peak_m3h": 26.46,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 26.200868055555556
+    },
+    {
+     "pipe": "p879",
+     "start": "2019-11-21 09:15:00",
+     "kind": "incipient",
+     "peak_m3h": 10.93,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    }
+   ]
+  },
+  "rolling-14|pressure": {
+   "events": 19,
+   "detected": 18,
+   "detection_rate": 0.9473684210526315,
+   "detection_ci": [
+    0.7536078466345479,
+    0.99064824750947
+   ],
+   "median_delay_days": 2.5,
+   "median_leak_flow_at_detection_m3h": 3.724652777777778,
+   "onsets": 27,
+   "false_onsets": 13,
+   "false_onsets_per_month": 1.084164383561644,
+   "by_group": {
+    "abrupt": {
+     "n": 9,
+     "detected": 9
+    },
+    "incipient": {
+     "n": 10,
+     "detected": 9
+    },
+    "small": {
+     "n": 6,
+     "detected": 6
+    },
+    "medium": {
+     "n": 7,
+     "detected": 7
+    },
+    "large": {
+     "n": 6,
+     "detected": 5
+    }
+   },
+   "per_event": [
+    {
+     "pipe": "p123",
+     "start": "2019-09-15 15:40:00",
+     "kind": "incipient",
+     "peak_m3h": 9.19,
+     "detected": 1,
+     "delay_d": 3.0,
+     "flow_at_det": 0.03357638888888889
+    },
+    {
+     "pipe": "p142",
+     "start": "2019-06-12 19:55:00",
+     "kind": "abrupt",
+     "peak_m3h": 27.04,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 26.589930555555554
+    },
+    {
+     "pipe": "p193",
+     "start": "2019-05-20 21:55:00",
+     "kind": "incipient",
+     "peak_m3h": 10.36,
+     "detected": 1,
+     "delay_d": 5.0,
+     "flow_at_det": 0.0850347222222222
+    },
+    {
+     "pipe": "p277",
+     "start": "2019-06-01 19:40:00",
+     "kind": "incipient",
+     "peak_m3h": 7.36,
+     "detected": 1,
+     "delay_d": 13.0,
+     "flow_at_det": 0.29444444444444445
+    },
+    {
+     "pipe": "p280",
+     "start": "2019-02-10 13:05:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.26,
+     "detected": 1,
+     "delay_d": 1.0,
+     "flow_at_det": 5.212777777777778
+    },
+    {
+     "pipe": "p331",
+     "start": "2019-04-20 10:10:00",
+     "kind": "abrupt",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 1.0,
+     "flow_at_det": 10.64923611111111
+    },
+    {
+     "pipe": "p426",
+     "start": "2019-10-25 13:25:00",
+     "kind": "abrupt",
+     "peak_m3h": 13.56,
+     "detected": 1,
+     "delay_d": 1.0,
+     "flow_at_det": 13.207777777777778
+    },
+    {
+     "pipe": "p455",
+     "start": "2019-10-05 03:35:00",
+     "kind": "incipient",
+     "peak_m3h": 11.05,
+     "detected": 1,
+     "delay_d": 21.0,
+     "flow_at_det": 1.0621180555555556
+    },
+    {
+     "pipe": "p514",
+     "start": "2019-04-02 20:40:00",
+     "kind": "abrupt",
+     "peak_m3h": 15.58,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 15.455520833333335
+    },
+    {
+     "pipe": "p523",
+     "start": "2019-01-15 23:00:00",
+     "kind": "abrupt",
+     "peak_m3h": 28.39,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 28.188159722222224
+    },
+    {
+     "pipe": "p586",
+     "start": "2019-07-27 02:55:00",
+     "kind": "incipient",
+     "peak_m3h": 20.52,
+     "detected": 1,
+     "delay_d": 19.0,
+     "flow_at_det": 7.503888888888889
+    },
+    {
+     "pipe": "p653",
+     "start": "2019-03-04 08:40:00",
+     "kind": "incipient",
+     "peak_m3h": 18.28,
+     "detected": 1,
+     "delay_d": 13.0,
+     "flow_at_det": 1.463888888888889
+    },
+    {
+     "pipe": "p680",
+     "start": "2019-07-10 08:45:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.37,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 5.362152777777777
+    },
+    {
+     "pipe": "p710",
+     "start": "2019-03-24 14:15:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.58,
+     "detected": 1,
+     "delay_d": 0.0,
+     "flow_at_det": 2.236527777777778
+    },
+    {
+     "pipe": "p721",
+     "start": "2019-08-03 03:20:00",
+     "kind": "incipient",
+     "peak_m3h": 13.18,
+     "detected": 1,
+     "delay_d": 12.0,
+     "flow_at_det": 0.8563888888888889
+    },
+    {
+     "pipe": "p762",
+     "start": "2019-10-10 09:40:00",
+     "kind": "incipient",
+     "peak_m3h": 15.71,
+     "detected": 1,
+     "delay_d": 16.0,
+     "flow_at_det": 1.5187847222222224
+    },
+    {
+     "pipe": "p800",
+     "start": "2019-08-16 22:05:00",
+     "kind": "incipient",
+     "peak_m3h": 21.95,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p827",
+     "start": "2019-01-24 18:30:00",
+     "kind": "abrupt",
+     "peak_m3h": 26.46,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 26.200868055555556
+    },
+    {
+     "pipe": "p879",
+     "start": "2019-11-21 09:15:00",
+     "kind": "incipient",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 8.0,
+     "flow_at_det": 0.515
+    }
+   ]
+  },
+  "rolling-14|combined": {
+   "events": 19,
+   "detected": 19,
+   "detection_rate": 1.0,
+   "detection_ci": [
+    0.8318156346315496,
+    1.0000000000000002
+   ],
+   "median_delay_days": 3.0,
+   "median_leak_flow_at_detection_m3h": 5.178958333333333,
+   "onsets": 25,
+   "false_onsets": 12,
+   "false_onsets_per_month": 1.0007671232876714,
+   "by_group": {
+    "abrupt": {
+     "n": 9,
+     "detected": 9
+    },
+    "incipient": {
+     "n": 10,
+     "detected": 10
+    },
+    "small": {
+     "n": 6,
+     "detected": 6
+    },
+    "medium": {
+     "n": 7,
+     "detected": 7
+    },
+    "large": {
+     "n": 6,
+     "detected": 6
+    }
+   },
+   "per_event": [
+    {
+     "pipe": "p123",
+     "start": "2019-09-15 15:40:00",
+     "kind": "incipient",
+     "peak_m3h": 9.19,
+     "detected": 1,
+     "delay_d": 3,
+     "flow_at_det": 0.03357638888888889
+    },
+    {
+     "pipe": "p142",
+     "start": "2019-06-12 19:55:00",
+     "kind": "abrupt",
+     "peak_m3h": 27.04,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 26.589930555555554
+    },
+    {
+     "pipe": "p193",
+     "start": "2019-05-20 21:55:00",
+     "kind": "incipient",
+     "peak_m3h": 10.36,
+     "detected": 1,
+     "delay_d": 7,
+     "flow_at_det": 0.1501736111111111
+    },
+    {
+     "pipe": "p277",
+     "start": "2019-06-01 19:40:00",
+     "kind": "incipient",
+     "peak_m3h": 7.36,
+     "detected": 1,
+     "delay_d": 13,
+     "flow_at_det": 0.29444444444444445
+    },
+    {
+     "pipe": "p280",
+     "start": "2019-02-10 13:05:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.26,
+     "detected": 1,
+     "delay_d": 3,
+     "flow_at_det": 5.178958333333333
+    },
+    {
+     "pipe": "p331",
+     "start": "2019-04-20 10:10:00",
+     "kind": "abrupt",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 1,
+     "flow_at_det": 10.64923611111111
+    },
+    {
+     "pipe": "p426",
+     "start": "2019-10-25 13:25:00",
+     "kind": "abrupt",
+     "peak_m3h": 13.56,
+     "detected": 1,
+     "delay_d": 1,
+     "flow_at_det": 13.207777777777778
+    },
+    {
+     "pipe": "p455",
+     "start": "2019-10-05 03:35:00",
+     "kind": "incipient",
+     "peak_m3h": 11.05,
+     "detected": 1,
+     "delay_d": 21,
+     "flow_at_det": 1.0621180555555556
+    },
+    {
+     "pipe": "p514",
+     "start": "2019-04-02 20:40:00",
+     "kind": "abrupt",
+     "peak_m3h": 15.58,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 15.455520833333335
+    },
+    {
+     "pipe": "p523",
+     "start": "2019-01-15 23:00:00",
+     "kind": "abrupt",
+     "peak_m3h": 28.39,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 28.188159722222224
+    },
+    {
+     "pipe": "p586",
+     "start": "2019-07-27 02:55:00",
+     "kind": "incipient",
+     "peak_m3h": 20.52,
+     "detected": 1,
+     "delay_d": 22,
+     "flow_at_det": 9.961909722222222
+    },
+    {
+     "pipe": "p653",
+     "start": "2019-03-04 08:40:00",
+     "kind": "incipient",
+     "peak_m3h": 18.28,
+     "detected": 1,
+     "delay_d": 24,
+     "flow_at_det": 4.665034722222222
+    },
+    {
+     "pipe": "p680",
+     "start": "2019-07-10 08:45:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.37,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 5.362152777777777
+    },
+    {
+     "pipe": "p710",
+     "start": "2019-03-24 14:15:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.58,
+     "detected": 1,
+     "delay_d": 4,
+     "flow_at_det": 5.5136458333333325
+    },
+    {
+     "pipe": "p721",
+     "start": "2019-08-03 03:20:00",
+     "kind": "incipient",
+     "peak_m3h": 13.18,
+     "detected": 1,
+     "delay_d": 15,
+     "flow_at_det": 1.2882291666666665
+    },
+    {
+     "pipe": "p762",
+     "start": "2019-10-10 09:40:00",
+     "kind": "incipient",
+     "peak_m3h": 15.71,
+     "detected": 1,
+     "delay_d": 16,
+     "flow_at_det": 1.5187847222222224
+    },
+    {
+     "pipe": "p800",
+     "start": "2019-08-16 22:05:00",
+     "kind": "incipient",
+     "peak_m3h": 21.95,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 0.16583333333333333
+    },
+    {
+     "pipe": "p827",
+     "start": "2019-01-24 18:30:00",
+     "kind": "abrupt",
+     "peak_m3h": 26.46,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 26.200868055555556
+    },
+    {
+     "pipe": "p879",
+     "start": "2019-11-21 09:15:00",
+     "kind": "incipient",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 10,
+     "flow_at_det": 0.7693402777777778
+    }
+   ]
+  },
+  "rolling-28|mnf": {
+   "events": 19,
+   "detected": 10,
+   "detection_rate": 0.5263157894736842,
+   "detection_ci": [
+    0.31707482511825114,
+    0.7267049451255145
+   ],
+   "median_delay_days": 13.5,
+   "median_leak_flow_at_detection_m3h": 10.87940972222222,
+   "onsets": 8,
+   "false_onsets": 2,
+   "false_onsets_per_month": 0.16679452054794522,
+   "by_group": {
+    "abrupt": {
+     "n": 9,
+     "detected": 6
+    },
+    "incipient": {
+     "n": 10,
+     "detected": 4
+    },
+    "small": {
+     "n": 6,
+     "detected": 2
+    },
+    "medium": {
+     "n": 7,
+     "detected": 3
+    },
+    "large": {
+     "n": 6,
+     "detected": 5
+    }
+   },
+   "per_event": [
+    {
+     "pipe": "p123",
+     "start": "2019-09-15 15:40:00",
+     "kind": "incipient",
+     "peak_m3h": 9.19,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p142",
+     "start": "2019-06-12 19:55:00",
+     "kind": "abrupt",
+     "peak_m3h": 27.04,
+     "detected": 1,
+     "delay_d": 11.0,
+     "flow_at_det": 26.567638888888887
+    },
+    {
+     "pipe": "p193",
+     "start": "2019-05-20 21:55:00",
+     "kind": "incipient",
+     "peak_m3h": 10.36,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p277",
+     "start": "2019-06-01 19:40:00",
+     "kind": "incipient",
+     "peak_m3h": 7.36,
+     "detected": 1,
+     "delay_d": 22.0,
+     "flow_at_det": 0.763576388888889
+    },
+    {
+     "pipe": "p280",
+     "start": "2019-02-10 13:05:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.26,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p331",
+     "start": "2019-04-20 10:10:00",
+     "kind": "abrupt",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 1.0,
+     "flow_at_det": 10.64923611111111
+    },
+    {
+     "pipe": "p426",
+     "start": "2019-10-25 13:25:00",
+     "kind": "abrupt",
+     "peak_m3h": 13.56,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p455",
+     "start": "2019-10-05 03:35:00",
+     "kind": "incipient",
+     "peak_m3h": 11.05,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p514",
+     "start": "2019-04-02 20:40:00",
+     "kind": "abrupt",
+     "peak_m3h": 15.58,
+     "detected": 1,
+     "delay_d": 19.0,
+     "flow_at_det": 15.442847222222225
+    },
+    {
+     "pipe": "p523",
+     "start": "2019-01-15 23:00:00",
+     "kind": "abrupt",
+     "peak_m3h": 28.39,
+     "detected": 1,
+     "delay_d": 3.0,
+     "flow_at_det": 28.177118055555557
+    },
+    {
+     "pipe": "p586",
+     "start": "2019-07-27 02:55:00",
+     "kind": "incipient",
+     "peak_m3h": 20.52,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p653",
+     "start": "2019-03-04 08:40:00",
+     "kind": "incipient",
+     "peak_m3h": 18.28,
+     "detected": 1,
+     "delay_d": 27.0,
+     "flow_at_det": 5.86
+    },
+    {
+     "pipe": "p680",
+     "start": "2019-07-10 08:45:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.37,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p710",
+     "start": "2019-03-24 14:15:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.58,
+     "detected": 1,
+     "delay_d": 7.0,
+     "flow_at_det": 5.521249999999999
+    },
+    {
+     "pipe": "p721",
+     "start": "2019-08-03 03:20:00",
+     "kind": "incipient",
+     "peak_m3h": 13.18,
+     "detected": 1,
+     "delay_d": 29.0,
+     "flow_at_det": 4.409027777777778
+    },
+    {
+     "pipe": "p762",
+     "start": "2019-10-10 09:40:00",
+     "kind": "incipient",
+     "peak_m3h": 15.71,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p800",
+     "start": "2019-08-16 22:05:00",
+     "kind": "incipient",
+     "peak_m3h": 21.95,
+     "detected": 1,
+     "delay_d": 16.0,
+     "flow_at_det": 11.109583333333333
+    },
+    {
+     "pipe": "p827",
+     "start": "2019-01-24 18:30:00",
+     "kind": "abrupt",
+     "peak_m3h": 26.46,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 26.200868055555556
+    },
+    {
+     "pipe": "p879",
+     "start": "2019-11-21 09:15:00",
+     "kind": "incipient",
+     "peak_m3h": 10.93,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    }
+   ]
+  },
+  "rolling-28|pressure": {
+   "events": 19,
+   "detected": 19,
+   "detection_rate": 1.0,
+   "detection_ci": [
+    0.8318156346315496,
+    1.0000000000000002
+   ],
+   "median_delay_days": 3.0,
+   "median_leak_flow_at_detection_m3h": 2.236527777777778,
+   "onsets": 31,
+   "false_onsets": 17,
+   "false_onsets_per_month": 1.4177534246575343,
+   "by_group": {
+    "abrupt": {
+     "n": 9,
+     "detected": 9
+    },
+    "incipient": {
+     "n": 10,
+     "detected": 10
+    },
+    "small": {
+     "n": 6,
+     "detected": 6
+    },
+    "medium": {
+     "n": 7,
+     "detected": 7
+    },
+    "large": {
+     "n": 6,
+     "detected": 6
+    }
+   },
+   "per_event": [
+    {
+     "pipe": "p123",
+     "start": "2019-09-15 15:40:00",
+     "kind": "incipient",
+     "peak_m3h": 9.19,
+     "detected": 1,
+     "delay_d": 3,
+     "flow_at_det": 0.03357638888888889
+    },
+    {
+     "pipe": "p142",
+     "start": "2019-06-12 19:55:00",
+     "kind": "abrupt",
+     "peak_m3h": 27.04,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 26.589930555555554
+    },
+    {
+     "pipe": "p193",
+     "start": "2019-05-20 21:55:00",
+     "kind": "incipient",
+     "peak_m3h": 10.36,
+     "detected": 1,
+     "delay_d": 5,
+     "flow_at_det": 0.0850347222222222
+    },
+    {
+     "pipe": "p277",
+     "start": "2019-06-01 19:40:00",
+     "kind": "incipient",
+     "peak_m3h": 7.36,
+     "detected": 1,
+     "delay_d": 13,
+     "flow_at_det": 0.29444444444444445
+    },
+    {
+     "pipe": "p280",
+     "start": "2019-02-10 13:05:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.26,
+     "detected": 1,
+     "delay_d": 3,
+     "flow_at_det": 5.178958333333333
+    },
+    {
+     "pipe": "p331",
+     "start": "2019-04-20 10:10:00",
+     "kind": "abrupt",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 1,
+     "flow_at_det": 10.64923611111111
+    },
+    {
+     "pipe": "p426",
+     "start": "2019-10-25 13:25:00",
+     "kind": "abrupt",
+     "peak_m3h": 13.56,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 13.262465277777778
+    },
+    {
+     "pipe": "p455",
+     "start": "2019-10-05 03:35:00",
+     "kind": "incipient",
+     "peak_m3h": 11.05,
+     "detected": 1,
+     "delay_d": 22,
+     "flow_at_det": 1.1579861111111112
+    },
+    {
+     "pipe": "p514",
+     "start": "2019-04-02 20:40:00",
+     "kind": "abrupt",
+     "peak_m3h": 15.58,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 15.455520833333335
+    },
+    {
+     "pipe": "p523",
+     "start": "2019-01-15 23:00:00",
+     "kind": "abrupt",
+     "peak_m3h": 28.39,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 28.188159722222224
+    },
+    {
+     "pipe": "p586",
+     "start": "2019-07-27 02:55:00",
+     "kind": "incipient",
+     "peak_m3h": 20.52,
+     "detected": 1,
+     "delay_d": 1,
+     "flow_at_det": 0.0696875
+    },
+    {
+     "pipe": "p653",
+     "start": "2019-03-04 08:40:00",
+     "kind": "incipient",
+     "peak_m3h": 18.28,
+     "detected": 1,
+     "delay_d": 20,
+     "flow_at_det": 3.2978125
+    },
+    {
+     "pipe": "p680",
+     "start": "2019-07-10 08:45:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.37,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 5.362152777777777
+    },
+    {
+     "pipe": "p710",
+     "start": "2019-03-24 14:15:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.58,
+     "detected": 1,
+     "delay_d": 0,
+     "flow_at_det": 2.236527777777778
+    },
+    {
+     "pipe": "p721",
+     "start": "2019-08-03 03:20:00",
+     "kind": "incipient",
+     "peak_m3h": 13.18,
+     "detected": 1,
+     "delay_d": 19,
+     "flow_at_det": 1.9852430555555556
+    },
+    {
+     "pipe": "p762",
+     "start": "2019-10-10 09:40:00",
+     "kind": "incipient",
+     "peak_m3h": 15.71,
+     "detected": 1,
+     "delay_d": 17,
+     "flow_at_det": 1.7049305555555554
+    },
+    {
+     "pipe": "p800",
+     "start": "2019-08-16 22:05:00",
+     "kind": "incipient",
+     "peak_m3h": 21.95,
+     "detected": 1,
+     "delay_d": 6,
+     "flow_at_det": 1.5430555555555554
+    },
+    {
+     "pipe": "p827",
+     "start": "2019-01-24 18:30:00",
+     "kind": "abrupt",
+     "peak_m3h": 26.46,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 26.200868055555556
+    },
+    {
+     "pipe": "p879",
+     "start": "2019-11-21 09:15:00",
+     "kind": "incipient",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 10,
+     "flow_at_det": 0.7693402777777778
+    }
+   ]
+  },
+  "rolling-28|combined": {
+   "events": 19,
+   "detected": 19,
+   "detection_rate": 1.0,
+   "detection_ci": [
+    0.8318156346315496,
+    1.0000000000000002
+   ],
+   "median_delay_days": 7.0,
+   "median_leak_flow_at_detection_m3h": 5.189340277777777,
+   "onsets": 24,
+   "false_onsets": 11,
+   "false_onsets_per_month": 0.9173698630136987,
+   "by_group": {
+    "abrupt": {
+     "n": 9,
+     "detected": 9
+    },
+    "incipient": {
+     "n": 10,
+     "detected": 10
+    },
+    "small": {
+     "n": 6,
+     "detected": 6
+    },
+    "medium": {
+     "n": 7,
+     "detected": 7
+    },
+    "large": {
+     "n": 6,
+     "detected": 6
+    }
+   },
+   "per_event": [
+    {
+     "pipe": "p123",
+     "start": "2019-09-15 15:40:00",
+     "kind": "incipient",
+     "peak_m3h": 9.19,
+     "detected": 1,
+     "delay_d": 3,
+     "flow_at_det": 0.03357638888888889
+    },
+    {
+     "pipe": "p142",
+     "start": "2019-06-12 19:55:00",
+     "kind": "abrupt",
+     "peak_m3h": 27.04,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 26.589930555555554
+    },
+    {
+     "pipe": "p193",
+     "start": "2019-05-20 21:55:00",
+     "kind": "incipient",
+     "peak_m3h": 10.36,
+     "detected": 1,
+     "delay_d": 7,
+     "flow_at_det": 0.1501736111111111
+    },
+    {
+     "pipe": "p277",
+     "start": "2019-06-01 19:40:00",
+     "kind": "incipient",
+     "peak_m3h": 7.36,
+     "detected": 1,
+     "delay_d": 13,
+     "flow_at_det": 0.29444444444444445
+    },
+    {
+     "pipe": "p280",
+     "start": "2019-02-10 13:05:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.26,
+     "detected": 1,
+     "delay_d": 7,
+     "flow_at_det": 5.189340277777777
+    },
+    {
+     "pipe": "p331",
+     "start": "2019-04-20 10:10:00",
+     "kind": "abrupt",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 1,
+     "flow_at_det": 10.64923611111111
+    },
+    {
+     "pipe": "p426",
+     "start": "2019-10-25 13:25:00",
+     "kind": "abrupt",
+     "peak_m3h": 13.56,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 13.262465277777778
+    },
+    {
+     "pipe": "p455",
+     "start": "2019-10-05 03:35:00",
+     "kind": "incipient",
+     "peak_m3h": 11.05,
+     "detected": 1,
+     "delay_d": 22,
+     "flow_at_det": 1.1579861111111112
+    },
+    {
+     "pipe": "p514",
+     "start": "2019-04-02 20:40:00",
+     "kind": "abrupt",
+     "peak_m3h": 15.58,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 15.455520833333335
+    },
+    {
+     "pipe": "p523",
+     "start": "2019-01-15 23:00:00",
+     "kind": "abrupt",
+     "peak_m3h": 28.39,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 28.188159722222224
+    },
+    {
+     "pipe": "p586",
+     "start": "2019-07-27 02:55:00",
+     "kind": "incipient",
+     "peak_m3h": 20.52,
+     "detected": 1,
+     "delay_d": 28,
+     "flow_at_det": 15.805138888888889
+    },
+    {
+     "pipe": "p653",
+     "start": "2019-03-04 08:40:00",
+     "kind": "incipient",
+     "peak_m3h": 18.28,
+     "detected": 1,
+     "delay_d": 21,
+     "flow_at_det": 3.6142361111111114
+    },
+    {
+     "pipe": "p680",
+     "start": "2019-07-10 08:45:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.37,
+     "detected": 1,
+     "delay_d": 3,
+     "flow_at_det": 5.361736111111111
+    },
+    {
+     "pipe": "p710",
+     "start": "2019-03-24 14:15:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.58,
+     "detected": 1,
+     "delay_d": 1,
+     "flow_at_det": 5.518229166666667
+    },
+    {
+     "pipe": "p721",
+     "start": "2019-08-03 03:20:00",
+     "kind": "incipient",
+     "peak_m3h": 13.18,
+     "detected": 1,
+     "delay_d": 21,
+     "flow_at_det": 2.396284722222222
+    },
+    {
+     "pipe": "p762",
+     "start": "2019-10-10 09:40:00",
+     "kind": "incipient",
+     "peak_m3h": 15.71,
+     "detected": 1,
+     "delay_d": 17,
+     "flow_at_det": 1.7049305555555554
+    },
+    {
+     "pipe": "p800",
+     "start": "2019-08-16 22:05:00",
+     "kind": "incipient",
+     "peak_m3h": 21.95,
+     "detected": 1,
+     "delay_d": 8,
+     "flow_at_det": 2.7600347222222226
+    },
+    {
+     "pipe": "p827",
+     "start": "2019-01-24 18:30:00",
+     "kind": "abrupt",
+     "peak_m3h": 26.46,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 26.200868055555556
+    },
+    {
+     "pipe": "p879",
+     "start": "2019-11-21 09:15:00",
+     "kind": "incipient",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 10,
+     "flow_at_det": 0.7693402777777778
+    }
+   ]
+  },
+  "rolling-56|mnf": {
+   "events": 19,
+   "detected": 8,
+   "detection_rate": 0.42105263157894735,
+   "detection_ci": [
+    0.2314162039203038,
+    0.6372444853483988
+   ],
+   "median_delay_days": 10.5,
+   "median_leak_flow_at_detection_m3h": 10.87940972222222,
+   "onsets": 7,
+   "false_onsets": 2,
+   "false_onsets_per_month": 0.16679452054794522,
+   "by_group": {
+    "abrupt": {
+     "n": 9,
+     "detected": 5
+    },
+    "incipient": {
+     "n": 10,
+     "detected": 3
+    },
+    "small": {
+     "n": 6,
+     "detected": 2
+    },
+    "medium": {
+     "n": 7,
+     "detected": 3
+    },
+    "large": {
+     "n": 6,
+     "detected": 3
+    }
+   },
+   "per_event": [
+    {
+     "pipe": "p123",
+     "start": "2019-09-15 15:40:00",
+     "kind": "incipient",
+     "peak_m3h": 9.19,
+     "detected": 1,
+     "delay_d": 0.0,
+     "flow_at_det": 0.003472222222222222
+    },
+    {
+     "pipe": "p142",
+     "start": "2019-06-12 19:55:00",
+     "kind": "abrupt",
+     "peak_m3h": 27.04,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p193",
+     "start": "2019-05-20 21:55:00",
+     "kind": "incipient",
+     "peak_m3h": 10.36,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p277",
+     "start": "2019-06-01 19:40:00",
+     "kind": "incipient",
+     "peak_m3h": 7.36,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p280",
+     "start": "2019-02-10 13:05:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.26,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p331",
+     "start": "2019-04-20 10:10:00",
+     "kind": "abrupt",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 1.0,
+     "flow_at_det": 10.64923611111111
+    },
+    {
+     "pipe": "p426",
+     "start": "2019-10-25 13:25:00",
+     "kind": "abrupt",
+     "peak_m3h": 13.56,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p455",
+     "start": "2019-10-05 03:35:00",
+     "kind": "incipient",
+     "peak_m3h": 11.05,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p514",
+     "start": "2019-04-02 20:40:00",
+     "kind": "abrupt",
+     "peak_m3h": 15.58,
+     "detected": 1,
+     "delay_d": 19.0,
+     "flow_at_det": 15.442847222222225
+    },
+    {
+     "pipe": "p523",
+     "start": "2019-01-15 23:00:00",
+     "kind": "abrupt",
+     "peak_m3h": 28.39,
+     "detected": 1,
+     "delay_d": 5.0,
+     "flow_at_det": 28.202777777777776
+    },
+    {
+     "pipe": "p586",
+     "start": "2019-07-27 02:55:00",
+     "kind": "incipient",
+     "peak_m3h": 20.52,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p653",
+     "start": "2019-03-04 08:40:00",
+     "kind": "incipient",
+     "peak_m3h": 18.28,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p680",
+     "start": "2019-07-10 08:45:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.37,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p710",
+     "start": "2019-03-24 14:15:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.58,
+     "detected": 1,
+     "delay_d": 28.0,
+     "flow_at_det": 5.503541666666667
+    },
+    {
+     "pipe": "p721",
+     "start": "2019-08-03 03:20:00",
+     "kind": "incipient",
+     "peak_m3h": 13.18,
+     "detected": 1,
+     "delay_d": 29.0,
+     "flow_at_det": 4.409027777777778
+    },
+    {
+     "pipe": "p762",
+     "start": "2019-10-10 09:40:00",
+     "kind": "incipient",
+     "peak_m3h": 15.71,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p800",
+     "start": "2019-08-16 22:05:00",
+     "kind": "incipient",
+     "peak_m3h": 21.95,
+     "detected": 1,
+     "delay_d": 16.0,
+     "flow_at_det": 11.109583333333333
+    },
+    {
+     "pipe": "p827",
+     "start": "2019-01-24 18:30:00",
+     "kind": "abrupt",
+     "peak_m3h": 26.46,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 26.200868055555556
+    },
+    {
+     "pipe": "p879",
+     "start": "2019-11-21 09:15:00",
+     "kind": "incipient",
+     "peak_m3h": 10.93,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    }
+   ]
+  },
+  "rolling-56|pressure": {
+   "events": 19,
+   "detected": 19,
+   "detection_rate": 1.0,
+   "detection_ci": [
+    0.8318156346315496,
+    1.0000000000000002
+   ],
+   "median_delay_days": 6.0,
+   "median_leak_flow_at_detection_m3h": 5.362152777777777,
+   "onsets": 21,
+   "false_onsets": 9,
+   "false_onsets_per_month": 0.7505753424657535,
+   "by_group": {
+    "abrupt": {
+     "n": 9,
+     "detected": 9
+    },
+    "incipient": {
+     "n": 10,
+     "detected": 10
+    },
+    "small": {
+     "n": 6,
+     "detected": 6
+    },
+    "medium": {
+     "n": 7,
+     "detected": 7
+    },
+    "large": {
+     "n": 6,
+     "detected": 6
+    }
+   },
+   "per_event": [
+    {
+     "pipe": "p123",
+     "start": "2019-09-15 15:40:00",
+     "kind": "incipient",
+     "peak_m3h": 9.19,
+     "detected": 1,
+     "delay_d": 3,
+     "flow_at_det": 0.03357638888888889
+    },
+    {
+     "pipe": "p142",
+     "start": "2019-06-12 19:55:00",
+     "kind": "abrupt",
+     "peak_m3h": 27.04,
+     "detected": 1,
+     "delay_d": 3,
+     "flow_at_det": 26.550104166666664
+    },
+    {
+     "pipe": "p193",
+     "start": "2019-05-20 21:55:00",
+     "kind": "incipient",
+     "peak_m3h": 10.36,
+     "detected": 1,
+     "delay_d": 26,
+     "flow_at_det": 1.6869791666666665
+    },
+    {
+     "pipe": "p277",
+     "start": "2019-06-01 19:40:00",
+     "kind": "incipient",
+     "peak_m3h": 7.36,
+     "detected": 1,
+     "delay_d": 14,
+     "flow_at_det": 0.33423611111111107
+    },
+    {
+     "pipe": "p280",
+     "start": "2019-02-10 13:05:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.26,
+     "detected": 1,
+     "delay_d": 3,
+     "flow_at_det": 5.178958333333333
+    },
+    {
+     "pipe": "p331",
+     "start": "2019-04-20 10:10:00",
+     "kind": "abrupt",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 1,
+     "flow_at_det": 10.64923611111111
+    },
+    {
+     "pipe": "p426",
+     "start": "2019-10-25 13:25:00",
+     "kind": "abrupt",
+     "peak_m3h": 13.56,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 13.262465277777778
+    },
+    {
+     "pipe": "p455",
+     "start": "2019-10-05 03:35:00",
+     "kind": "incipient",
+     "peak_m3h": 11.05,
+     "detected": 1,
+     "delay_d": 22,
+     "flow_at_det": 1.1579861111111112
+    },
+    {
+     "pipe": "p514",
+     "start": "2019-04-02 20:40:00",
+     "kind": "abrupt",
+     "peak_m3h": 15.58,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 15.455520833333335
+    },
+    {
+     "pipe": "p523",
+     "start": "2019-01-15 23:00:00",
+     "kind": "abrupt",
+     "peak_m3h": 28.39,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 28.188159722222224
+    },
+    {
+     "pipe": "p586",
+     "start": "2019-07-27 02:55:00",
+     "kind": "incipient",
+     "peak_m3h": 20.52,
+     "detected": 1,
+     "delay_d": 29,
+     "flow_at_det": 16.942951388888886
+    },
+    {
+     "pipe": "p653",
+     "start": "2019-03-04 08:40:00",
+     "kind": "incipient",
+     "peak_m3h": 18.28,
+     "detected": 1,
+     "delay_d": 26,
+     "flow_at_det": 5.446354166666666
+    },
+    {
+     "pipe": "p680",
+     "start": "2019-07-10 08:45:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.37,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 5.362152777777777
+    },
+    {
+     "pipe": "p710",
+     "start": "2019-03-24 14:15:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.58,
+     "detected": 1,
+     "delay_d": 6,
+     "flow_at_det": 5.518368055555555
+    },
+    {
+     "pipe": "p721",
+     "start": "2019-08-03 03:20:00",
+     "kind": "incipient",
+     "peak_m3h": 13.18,
+     "detected": 1,
+     "delay_d": 22,
+     "flow_at_det": 2.620173611111111
+    },
+    {
+     "pipe": "p762",
+     "start": "2019-10-10 09:40:00",
+     "kind": "incipient",
+     "peak_m3h": 15.71,
+     "detected": 1,
+     "delay_d": 17,
+     "flow_at_det": 1.7049305555555554
+    },
+    {
+     "pipe": "p800",
+     "start": "2019-08-16 22:05:00",
+     "kind": "incipient",
+     "peak_m3h": 21.95,
+     "detected": 1,
+     "delay_d": 9,
+     "flow_at_det": 3.503680555555556
+    },
+    {
+     "pipe": "p827",
+     "start": "2019-01-24 18:30:00",
+     "kind": "abrupt",
+     "peak_m3h": 26.46,
+     "detected": 1,
+     "delay_d": 2,
+     "flow_at_det": 26.200868055555556
+    },
+    {
+     "pipe": "p879",
+     "start": "2019-11-21 09:15:00",
+     "kind": "incipient",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 17,
+     "flow_at_det": 2.0578819444444445
+    }
+   ]
+  },
+  "rolling-56|combined": {
+   "events": 19,
+   "detected": 18,
+   "detection_rate": 0.9473684210526315,
+   "detection_ci": [
+    0.7536078466345479,
+    0.99064824750947
+   ],
+   "median_delay_days": 5.0,
+   "median_leak_flow_at_detection_m3h": 5.441493055555555,
+   "onsets": 24,
+   "false_onsets": 12,
+   "false_onsets_per_month": 1.0007671232876714,
+   "by_group": {
+    "abrupt": {
+     "n": 9,
+     "detected": 9
+    },
+    "incipient": {
+     "n": 10,
+     "detected": 9
+    },
+    "small": {
+     "n": 6,
+     "detected": 5
+    },
+    "medium": {
+     "n": 7,
+     "detected": 7
+    },
+    "large": {
+     "n": 6,
+     "detected": 6
+    }
+   },
+   "per_event": [
+    {
+     "pipe": "p123",
+     "start": "2019-09-15 15:40:00",
+     "kind": "incipient",
+     "peak_m3h": 9.19,
+     "detected": 1,
+     "delay_d": 0.0,
+     "flow_at_det": 0.003472222222222222
+    },
+    {
+     "pipe": "p142",
+     "start": "2019-06-12 19:55:00",
+     "kind": "abrupt",
+     "peak_m3h": 27.04,
+     "detected": 1,
+     "delay_d": 11.0,
+     "flow_at_det": 26.567638888888887
+    },
+    {
+     "pipe": "p193",
+     "start": "2019-05-20 21:55:00",
+     "kind": "incipient",
+     "peak_m3h": 10.36,
+     "detected": 0,
+     "delay_d": NaN,
+     "flow_at_det": NaN
+    },
+    {
+     "pipe": "p277",
+     "start": "2019-06-01 19:40:00",
+     "kind": "incipient",
+     "peak_m3h": 7.36,
+     "detected": 1,
+     "delay_d": 22.0,
+     "flow_at_det": 0.763576388888889
+    },
+    {
+     "pipe": "p280",
+     "start": "2019-02-10 13:05:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.26,
+     "detected": 1,
+     "delay_d": 3.0,
+     "flow_at_det": 5.178958333333333
+    },
+    {
+     "pipe": "p331",
+     "start": "2019-04-20 10:10:00",
+     "kind": "abrupt",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 1.0,
+     "flow_at_det": 10.64923611111111
+    },
+    {
+     "pipe": "p426",
+     "start": "2019-10-25 13:25:00",
+     "kind": "abrupt",
+     "peak_m3h": 13.56,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 13.262465277777778
+    },
+    {
+     "pipe": "p455",
+     "start": "2019-10-05 03:35:00",
+     "kind": "incipient",
+     "peak_m3h": 11.05,
+     "detected": 1,
+     "delay_d": 22.0,
+     "flow_at_det": 1.1579861111111112
+    },
+    {
+     "pipe": "p514",
+     "start": "2019-04-02 20:40:00",
+     "kind": "abrupt",
+     "peak_m3h": 15.58,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 15.455520833333335
+    },
+    {
+     "pipe": "p523",
+     "start": "2019-01-15 23:00:00",
+     "kind": "abrupt",
+     "peak_m3h": 28.39,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 28.188159722222224
+    },
+    {
+     "pipe": "p586",
+     "start": "2019-07-27 02:55:00",
+     "kind": "incipient",
+     "peak_m3h": 20.52,
+     "detected": 1,
+     "delay_d": 29.0,
+     "flow_at_det": 16.942951388888886
+    },
+    {
+     "pipe": "p653",
+     "start": "2019-03-04 08:40:00",
+     "kind": "incipient",
+     "peak_m3h": 18.28,
+     "detected": 1,
+     "delay_d": 27.0,
+     "flow_at_det": 5.86
+    },
+    {
+     "pipe": "p680",
+     "start": "2019-07-10 08:45:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.37,
+     "detected": 1,
+     "delay_d": 3.0,
+     "flow_at_det": 5.361736111111111
+    },
+    {
+     "pipe": "p710",
+     "start": "2019-03-24 14:15:00",
+     "kind": "abrupt",
+     "peak_m3h": 5.58,
+     "detected": 1,
+     "delay_d": 7.0,
+     "flow_at_det": 5.521249999999999
+    },
+    {
+     "pipe": "p721",
+     "start": "2019-08-03 03:20:00",
+     "kind": "incipient",
+     "peak_m3h": 13.18,
+     "detected": 1,
+     "delay_d": 22.0,
+     "flow_at_det": 2.620173611111111
+    },
+    {
+     "pipe": "p762",
+     "start": "2019-10-10 09:40:00",
+     "kind": "incipient",
+     "peak_m3h": 15.71,
+     "detected": 1,
+     "delay_d": 17.0,
+     "flow_at_det": 1.7049305555555554
+    },
+    {
+     "pipe": "p800",
+     "start": "2019-08-16 22:05:00",
+     "kind": "incipient",
+     "peak_m3h": 21.95,
+     "detected": 1,
+     "delay_d": 9.0,
+     "flow_at_det": 3.503680555555556
+    },
+    {
+     "pipe": "p827",
+     "start": "2019-01-24 18:30:00",
+     "kind": "abrupt",
+     "peak_m3h": 26.46,
+     "detected": 1,
+     "delay_d": 2.0,
+     "flow_at_det": 26.200868055555556
+    },
+    {
+     "pipe": "p879",
+     "start": "2019-11-21 09:15:00",
+     "kind": "incipient",
+     "peak_m3h": 10.93,
+     "detected": 1,
+     "delay_d": 3.0,
+     "flow_at_det": 0.10243055555555555
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,210 @@
+{
+ "events": 19,
+ "days": 365,
+ "results": {
+  "frozen|mnf": {
+   "alarms": 37,
+   "w7": {
+    "found": 11,
+    "chance_mean": 11.401098901098901,
+    "chance_p95": 14.0,
+    "p_value": 0.7252747252747253,
+    "median_delay_days": 3.0
+   },
+   "w30": {
+    "found": 17,
+    "chance_mean": 17.178571428571427,
+    "chance_p95": 18.849999999999966,
+    "p_value": 0.7774725274725275,
+    "median_delay_days": 4.0
+   }
+  },
+  "frozen|pressure": {
+   "alarms": 8,
+   "w7": {
+    "found": 3,
+    "chance_mean": 2.758241758241758,
+    "chance_p95": 5.0,
+    "p_value": 0.6016483516483516,
+    "median_delay_days": 3.0
+   },
+   "w30": {
+    "found": 4,
+    "chance_mean": 5.208791208791209,
+    "chance_p95": 7.0,
+    "p_value": 0.9478021978021978,
+    "median_delay_days": 4.0
+   }
+  },
+  "frozen|combined": {
+   "alarms": 8,
+   "w7": {
+    "found": 3,
+    "chance_mean": 2.5494505494505493,
+    "chance_p95": 4.0,
+    "p_value": 0.5604395604395604,
+    "median_delay_days": 3.0
+   },
+   "w30": {
+    "found": 4,
+    "chance_mean": 4.843406593406593,
+    "chance_p95": 6.0,
+    "p_value": 0.8818681318681318,
+    "median_delay_days": 4.5
+   }
+  },
+  "rolling-14|mnf": {
+   "alarms": 11,
+   "w7": {
+    "found": 6,
+    "chance_mean": 4.524725274725275,
+    "chance_p95": 7.0,
+    "p_value": 0.25274725274725274,
+    "median_delay_days": 2.0
+   },
+   "w30": {
+    "found": 15,
+    "chance_mean": 12.642857142857142,
+    "chance_p95": 15.0,
+    "p_value": 0.12637362637362637,
+    "median_delay_days": 16.0
+   }
+  },
+  "rolling-14|pressure": {
+   "alarms": 27,
+   "w7": {
+    "found": 11,
+    "chance_mean": 10.252747252747254,
+    "chance_p95": 13.0,
+    "p_value": 0.48626373626373626,
+    "median_delay_days": 2.0
+   },
+   "w30": {
+    "found": 18,
+    "chance_mean": 18.689560439560438,
+    "chance_p95": 19.0,
+    "p_value": 0.989010989010989,
+    "median_delay_days": 2.5
+   }
+  },
+  "rolling-14|combined": {
+   "alarms": 25,
+   "w7": {
+    "found": 12,
+    "chance_mean": 9.362637362637363,
+    "chance_p95": 13.0,
+    "p_value": 0.12362637362637363,
+    "median_delay_days": 2.0
+   },
+   "w30": {
+    "found": 19,
+    "chance_mean": 18.26923076923077,
+    "chance_p95": 19.0,
+    "p_value": 0.4230769230769231,
+    "median_delay_days": 3.0
+   }
+  },
+  "rolling-28|mnf": {
+   "alarms": 8,
+   "w7": {
+    "found": 4,
+    "chance_mean": 3.2774725274725274,
+    "chance_p95": 5.0,
+    "p_value": 0.45604395604395603,
+    "median_delay_days": 2.5
+   },
+   "w30": {
+    "found": 10,
+    "chance_mean": 9.054945054945055,
+    "chance_p95": 11.0,
+    "p_value": 0.3708791208791209,
+    "median_delay_days": 13.5
+   }
+  },
+  "rolling-28|pressure": {
+   "alarms": 31,
+   "w7": {
+    "found": 13,
+    "chance_mean": 11.134615384615385,
+    "chance_p95": 14.0,
+    "p_value": 0.23901098901098902,
+    "median_delay_days": 2.0
+   },
+   "w30": {
+    "found": 19,
+    "chance_mean": 18.791208791208792,
+    "chance_p95": 19.0,
+    "p_value": 0.7912087912087912,
+    "median_delay_days": 3.0
+   }
+  },
+  "rolling-28|combined": {
+   "alarms": 24,
+   "w7": {
+    "found": 11,
+    "chance_mean": 8.843406593406593,
+    "chance_p95": 12.0,
+    "p_value": 0.18681318681318682,
+    "median_delay_days": 2.0
+   },
+   "w30": {
+    "found": 19,
+    "chance_mean": 18.321428571428573,
+    "chance_p95": 19.0,
+    "p_value": 0.49175824175824173,
+    "median_delay_days": 7.0
+   }
+  },
+  "rolling-56|mnf": {
+   "alarms": 7,
+   "w7": {
+    "found": 4,
+    "chance_mean": 2.7032967032967035,
+    "chance_p95": 5.0,
+    "p_value": 0.26373626373626374,
+    "median_delay_days": 1.5
+   },
+   "w30": {
+    "found": 8,
+    "chance_mean": 6.607142857142857,
+    "chance_p95": 9.0,
+    "p_value": 0.24725274725274726,
+    "median_delay_days": 10.5
+   }
+  },
+  "rolling-56|pressure": {
+   "alarms": 21,
+   "w7": {
+    "found": 10,
+    "chance_mean": 8.115384615384615,
+    "chance_p95": 12.0,
+    "p_value": 0.25,
+    "median_delay_days": 2.0
+   },
+   "w30": {
+    "found": 19,
+    "chance_mean": 17.068681318681318,
+    "chance_p95": 19.0,
+    "p_value": 0.08791208791208792,
+    "median_delay_days": 6.0
+   }
+  },
+  "rolling-56|combined": {
+   "alarms": 24,
+   "w7": {
+    "found": 10,
+    "chance_mean": 8.846153846153847,
+    "chance_p95": 12.0,
+    "p_value": 0.42032967032967034,
+    "median_delay_days": 2.0
+   },
+   "w30": {
+    "found": 18,
+    "chance_mean": 16.86263736263736,
+    "chance_p95": 18.0,
+    "p_value": 0.2692307692307692,
+    "median_delay_days": 5.0
+   }
+  }
+ }
+}

@@ -64,3 +64,11 @@ def test_end_to_end_detects_abrupt_leak(tmp_path):
     for key in ("frozen|mnf", "frozen|combined", "rolling-28|mnf", "rolling-56|combined"):
         r = res["results"][key]
         assert r["detected"] == 1 and r["median_delay_days"] <= 2, key
+
+
+def test_chance_control_counts():
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "leak_study"))
+    import chance_control as cc
+    starts = np.array([10, 50])
+    k, d = cc.found(np.array([12, 49, 90]), starts, 7)
+    assert k == 1 and d == [2]

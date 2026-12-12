@@ -37,14 +37,58 @@ aquasentinel demo
 aquasentinel benchmark --output reports/benchmark.json
 ```
 
-## Real-data study: leak detection on BattLeDIM (in progress)
+## Real-data study: leak detection on BattLeDIM
 
 `leak_study/battledim_study.py` tests leak detectors on the real SCADA data of the L-Town benchmark (BattLeDIM 2020;
 Vrachimis et al.; Zenodo 4017659, CC BY 4.0; downloaded at run time, not redistributed). Each day is summarised by
-its 02:00-05:00 night flows and pressures. Detectors: night inflow, a ridge model of night pressures, and the two
-combined. Baselines: fitted once on December 2018 (frozen), or refitted every week on the last 14, 28 or 56 days
-without labels. A 2019 leak counts as found if an alarm (2 days above the baseline's 99th percentile) fires within
-30 days of its start. Kaggle CPU notebook: `notebooks/battledim_leak_cpu.ipynb`. Results will be added here.
+its 02:00-05:00 night flows (3 meters) and pressures (33 sensors). Detectors: night inflow, a ridge model of night
+pressures, and the two combined. Baselines: fitted once on December 2018 (frozen), or refitted every week on the
+last 14, 28 or 56 days without labels. An alarm fires when a day's score exceeds the baseline's 99th percentile for
+2 days running. 2019 has 23 leaks: 4 carried over from 2018 and 19 new (9 abrupt, 10 slowly growing).
+
+**Chance control.** A detector that alarms often finds leaks by luck. `leak_study/chance_control.py` moves each
+detector's alarm days in time by every possible offset (same number and spacing of alarms) and counts the leaks
+found each time. "Chance" below is the mean over those shifts; p is the share of shifts that do at least as well.
+
+| Baseline | Signal | Alarms in 2019 | Found within 7 d | Chance | p | Found within 30 d | Chance |
+|---|---|---|---|---|---|---|---|
+| frozen | night inflow | 38 | 11 | 11.5 | 0.71 | 18 | 16.7 |
+| frozen | night pressures | 8 | 3 | 2.5 | 0.56 | 4 | 4.8 |
+| frozen | combined | 10 | 5 | 3.2 | 0.08 | 6 | 5.6 |
+| refit, 14 d | night inflow | 10 | 5 | 4.1 | 0.40 | 13 | 11.4 |
+| refit, 14 d | night pressures | 24 | 11 | 9.3 | 0.27 | 19 | 18.8 |
+| refit, 14 d | combined | 23 | 12 | 8.8 | 0.06 | 19 | 18.2 |
+| refit, 28 d | night inflow | 7 | 4 | 2.9 | 0.30 | 10 | 7.9 |
+| refit, 28 d | night pressures | 26 | 13 | 9.8 | 0.11 | 19 | 18.1 |
+| refit, 28 d | combined | 23 | 12 | 8.5 | 0.05 | 19 | 17.7 |
+| refit, 56 d | night inflow | 6 | 3 | 2.4 | 0.47 | 7 | 6.6 |
+| refit, 56 d | night pressures | 20 | 10 | 7.8 | 0.17 | 17 | 15.8 |
+| refit, 56 d | combined | 15 | 10 | 5.8 | 0.02 | 15 | 14.5 |
+
+![Leaks found against chance](leak_study/results/leak_vs_chance.png)
+
+Findings:
+
+1. **Headline detection rates mostly measure how often a detector alarms.** Counted naively, the refitted pressure
+   and combined detectors find all 19 new leaks within 30 days with a median delay of 3 days. Alarms placed at
+   random times with the same frequency find 18 of 19.
+2. **The frozen night-inflow detector looks best and is no better than chance.** It finds 18 of 19 leaks within 30
+   days, but it alarms 38 times in the year, and shifted alarms find 16.7 on average (p = 0.15). It cannot tell a
+   new leak from the leaks that are already running.
+3. **Within 7 days, refitted combined detectors beat chance a little**: 12 leaks against 8.5 expected (28-day
+   refit, p = 0.05) and 10 against 5.8 (56-day refit, p = 0.02). The signal is weak and not stable: across the
+   base run and seven sensitivity runs (night window, alarm quantile, persistence), 10 of 96 detector settings
+   reach p < 0.05 at 7 days, with no correction for multiple comparisons.
+4. **Daily night summaries are likely too coarse for this network.** New leaks peak at 5 to 28 m3/h (median 13),
+   and the median leak was still only about 5 m3/h on the day it was flagged. A once-a-day score gives a detector one
+   look a day. Stronger competition entries use the full 5-minute data and a hydraulic model of the network; testing
+   that is left to future work.
+
+Sensitivity runs are in `leak_study/results/sensitivity/`. Kaggle CPU notebooks: `notebooks/battledim_leak_cpu.ipynb`,
+`notebooks/battledim_sensitivity_cpu.ipynb`.
+
+Limits: one network and one year of test data, 19 new leaks; simple statistical detectors only; detection credited
+by the date of the alarm, not its location.
 
 ## Research direction
 Study multi-agent coordination under scarce crew capacity, evidence uncertainty, public-health hazards, and equity constraints. The protocol in `docs/RESEARCH_PROTOCOL.md` defines baseline comparisons and evaluation metrics.
@@ -57,4 +101,4 @@ Suggested GitHub repository: `aquasentinel-agenticops`
 
 ## Status
 
-Version 0.1.0, research prototype. 6 tests pass. Incidents are synthetic; urgency scores are transparent rules, not calibrated predictions.
+Version 0.1.0: research prototype plus a real-data study on BattLeDIM. 11 tests pass. In the prototype, incidents are synthetic; urgency scores are transparent rules, not calibrated predictions.

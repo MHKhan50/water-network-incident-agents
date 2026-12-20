@@ -1,5 +1,7 @@
 # AquaSentinel: Water-Network Incident Agents
 
+[![CI](https://github.com/MHKhan50/water-network-incident-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/water-network-incident-agents/actions/workflows/ci.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25131881.svg)](https://doi.org/10.5281/zenodo.25131881)
 
 Version `0.1.0`
@@ -104,6 +106,18 @@ Suggested GitHub repository: `aquasentinel-agenticops`
 ## Status
 
 Version 0.1.0: research prototype plus a real-data study on BattLeDIM. 11 tests pass. In the prototype, incidents are synthetic; urgency scores are transparent rules, not calibrated predictions.
+
+## Development
+
+```bash
+make install   # dependencies
+make test      # unit tests
+make lint      # ruff lint and format check
+make run       # aquasentinel --help
+make docker    # build the image and run the CLI
+```
+
+Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
 ## Authors
 

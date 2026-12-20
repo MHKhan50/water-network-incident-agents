@@ -1,8 +1,10 @@
 """Figure: leaks found and false alarms per month, by baseline and detector."""
+
 import json
 import sys
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -24,8 +26,9 @@ def main(path="leak_study/results/summary.json", out="leak_study/results/leak_de
         lo = [R[f"{b}|{d}"]["detection_ci"][0] for b in bases]
         hi = [R[f"{b}|{d}"]["detection_ci"][1] for b in bases]
         err = [np.subtract(rate, lo), np.subtract(hi, rate)]
-        ax[0].bar(x + (i - 1) * w, rate, w, color=COL[d], label=LABEL[d], yerr=err, capsize=3,
-                  edgecolor="white", linewidth=1)
+        ax[0].bar(
+            x + (i - 1) * w, rate, w, color=COL[d], label=LABEL[d], yerr=err, capsize=3, edgecolor="white", linewidth=1
+        )
         fa = [R[f"{b}|{d}"]["false_onsets_per_month"] for b in bases]
         ax[1].bar(x + (i - 1) * w, fa, w, color=COL[d], label=LABEL[d], edgecolor="white", linewidth=1)
     n = R["frozen|mnf"]["events"]

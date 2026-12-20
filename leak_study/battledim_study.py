@@ -20,6 +20,7 @@ Alarm: the score exceeds the baseline's 99th percentile on 2 consecutive days. T
 second day (its onset). A 2019 leak counts as detected if an onset falls within 30 days of its start (or before
 the leak ends, if sooner). Onsets that match no leak are false alarms.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -33,7 +34,7 @@ import pandas as pd
 
 ZENODO = "https://zenodo.org/records/4017659/files/{}?download=1"
 FILES = [f"{y}_{k}.csv" for y in (2018, 2019) for k in ("SCADA_Pressures", "SCADA_Flows", "Leakages")]
-NIGHT = (2, 5)          # hours [2, 5)
+NIGHT = (2, 5)  # hours [2, 5)
 Q = 0.99
 PERSIST = 2
 MATCH_DAYS = 30
@@ -87,12 +88,17 @@ def leak_events(leaks: pd.DataFrame, year_start: pd.Timestamp) -> pd.DataFrame:
         start, end = on.index[0], on.index[-1]
         peak = float(on.max())
         reach = on[on >= 0.9 * peak].index[0]
-        rows.append({
-            "pipe": pipe, "start": start, "end": end, "peak_m3h": peak,
-            "kind": "abrupt" if (reach - start) <= pd.Timedelta(days=1) else "incipient",
-            "pre_existing": bool(start <= first),
-            "flow_at": s,
-        })
+        rows.append(
+            {
+                "pipe": pipe,
+                "start": start,
+                "end": end,
+                "peak_m3h": peak,
+                "kind": "abrupt" if (reach - start) <= pd.Timedelta(days=1) else "incipient",
+                "pre_existing": bool(start <= first),
+                "flow_at": s,
+            }
+        )
     ev = pd.DataFrame(rows)
     return ev
 
@@ -111,8 +117,8 @@ class Baseline:
         inflow = F.sum(axis=1).to_numpy(float)
         self.mu, self.sd = float(inflow.mean()), float(inflow.std(ddof=1) or 1e-6)
         X = _design(F)
-        self.fmu = X[:, 1:1 + F.shape[1]].mean(0)
-        self.fsd = X[:, 1:1 + F.shape[1]].std(0) + 1e-9
+        self.fmu = X[:, 1 : 1 + F.shape[1]].mean(0)
+        self.fsd = X[:, 1 : 1 + F.shape[1]].std(0) + 1e-9
         X = self._scale(X, F.shape[1])
         Y = P.to_numpy(float)
         A = X.T @ X + RIDGE * np.eye(X.shape[1])
@@ -127,7 +133,7 @@ class Baseline:
 
     def _scale(self, X, k):
         X = X.copy()
-        X[:, 1:1 + k] = (X[:, 1:1 + k] - self.fmu) / self.fsd
+        X[:, 1 : 1 + k] = (X[:, 1 : 1 + k] - self.fmu) / self.fsd
         return X
 
     def _raw(self, P, F):
@@ -135,7 +141,7 @@ class Baseline:
         s_m = (inflow - self.mu) / self.sd
         X = self._scale(_design(F), F.shape[1])
         z = (P.to_numpy(float) - X @ self.B) / self.rsd
-        s_p = np.nanmean(z ** 2, axis=1)
+        s_p = np.nanmean(z**2, axis=1)
         return s_m, s_p
 
     def ratios(self, P, F) -> dict:
@@ -155,7 +161,7 @@ def daily_ratios(P: pd.DataFrame, F: pd.DataFrame, test_days: pd.DatetimeIndex, 
         r = bl.ratios(P.loc[test_days], F.loc[test_days])
         return pd.DataFrame(r, index=test_days)
     for k in range(0, len(test_days), STEP):
-        chunk = test_days[k:k + STEP]
+        chunk = test_days[k : k + STEP]
         tr = P.index[(P.index < chunk[0]) & (P.index >= chunk[0] - pd.Timedelta(days=window))]
         bl = Baseline(P.loc[tr], F.loc[tr])
         out.append(pd.DataFrame(bl.ratios(P.loc[chunk], F.loc[chunk]), index=chunk))
@@ -168,7 +174,7 @@ def onsets(ratio: pd.Series) -> list:
     for i, a in enumerate(above):
         run = run + 1 if a else 0
         if run >= PERSIST and not on:
-            res.append(ratio.index[i])   # the day the alarm fires
+            res.append(ratio.index[i])  # the day the alarm fires
             on = True
         if not a:
             on = False
@@ -213,20 +219,27 @@ def evaluate(on: list, events: pd.DataFrame, days: pd.DatetimeIndex) -> dict:
     for name, sub in [("abrupt", ev[ev.kind == "abrupt"]), ("incipient", ev[ev.kind == "incipient"])]:
         by[name] = {"n": int(len(sub)), "detected": int(sub.detected.sum())}
     terc = ev.peak_m3h.quantile([1 / 3, 2 / 3]).to_numpy()
-    for name, m in [("small", ev.peak_m3h <= terc[0]),
-                    ("medium", (ev.peak_m3h > terc[0]) & (ev.peak_m3h <= terc[1])),
-                    ("large", ev.peak_m3h > terc[1])]:
+    for name, m in [
+        ("small", ev.peak_m3h <= terc[0]),
+        ("medium", (ev.peak_m3h > terc[0]) & (ev.peak_m3h <= terc[1])),
+        ("large", ev.peak_m3h > terc[1]),
+    ]:
         by[name] = {"n": int(m.sum()), "detected": int(ev[m].detected.sum())}
     lo, hi = wilson(k, n)
     return {
-        "events": n, "detected": k, "detection_rate": k / n if n else float("nan"),
+        "events": n,
+        "detected": k,
+        "detection_rate": k / n if n else float("nan"),
         "detection_ci": [lo, hi],
         "median_delay_days": float(np.nanmedian(delay)) if k else float("nan"),
         "median_leak_flow_at_detection_m3h": float(np.nanmedian(flow_at)) if k else float("nan"),
-        "onsets": len(on), "false_onsets": len(false), "false_onsets_per_month": len(false) / months,
+        "onsets": len(on),
+        "false_onsets": len(false),
+        "false_onsets_per_month": len(false) / months,
         "by_group": by,
         "per_event": ev[["pipe", "start", "kind", "peak_m3h", "detected", "delay_d", "flow_at_det"]]
-                     .assign(start=lambda d: d.start.astype(str)).to_dict("records"),
+        .assign(start=lambda d: d.start.astype(str))
+        .to_dict("records"),
     }
 
 
@@ -245,13 +258,25 @@ def run(P, F, leaks19, out: str) -> dict:
     os.makedirs(out, exist_ok=True)
     test = P.index[P.index.year == 2019]
     events = leak_events(leaks19, test[0])
-    res = {"design": {"night_hours": NIGHT, "quantile": Q, "persist_days": PERSIST, "match_days": MATCH_DAYS,
-                      "refit_every_days": STEP, "windows": list(WINDOWS),
-                      "pressure_sensors": int(P.shape[1]), "flow_meters": int(F.shape[1])},
-           "leaks_2019": {"total": int(len(events)), "pre_existing": int(events.pre_existing.sum()),
-                          "new": int((~events.pre_existing).sum()),
-                          "abrupt_new": int(((~events.pre_existing) & (events.kind == "abrupt")).sum())},
-           "results": {}}
+    res = {
+        "design": {
+            "night_hours": NIGHT,
+            "quantile": Q,
+            "persist_days": PERSIST,
+            "match_days": MATCH_DAYS,
+            "refit_every_days": STEP,
+            "windows": list(WINDOWS),
+            "pressure_sensors": int(P.shape[1]),
+            "flow_meters": int(F.shape[1]),
+        },
+        "leaks_2019": {
+            "total": int(len(events)),
+            "pre_existing": int(events.pre_existing.sum()),
+            "new": int((~events.pre_existing).sum()),
+            "abrupt_new": int(((~events.pre_existing) & (events.kind == "abrupt")).sum()),
+        },
+        "results": {},
+    }
     ratios_all = {}
     for w in [None, *WINDOWS]:
         name = "frozen" if w is None else f"rolling-{w}"
@@ -260,8 +285,11 @@ def run(P, F, leaks19, out: str) -> dict:
         for d in DETECTORS:
             r = evaluate(onsets(R[d]), events, test)
             res["results"][f"{name}|{d}"] = r
-            print(f"{name:11s} {d:9s} detected {r['detected']}/{r['events']} "
-                  f"delay {r['median_delay_days']} false/month {r['false_onsets_per_month']:.2f}", flush=True)
+            print(
+                f"{name:11s} {d:9s} detected {r['detected']}/{r['events']} "
+                f"delay {r['median_delay_days']} false/month {r['false_onsets_per_month']:.2f}",
+                flush=True,
+            )
     pd.concat({k: v for k, v in ratios_all.items()}, axis=1).to_csv(os.path.join(out, "daily_ratios.csv"))
     with open(os.path.join(out, "summary.json"), "w") as fh:
         json.dump(res, fh, indent=1, default=str)

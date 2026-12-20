@@ -21,10 +21,13 @@ def _fake(tmp, leak_day="2019-04-10", leak=6.0):
     hour = t.hour.to_numpy()
     demand = 50 + 30 * np.sin((hour - 6) / 24 * 2 * np.pi)
     flow_leak = np.where(t >= pd.Timestamp(leak_day), leak, 0.0)
-    F = pd.DataFrame({"PUMP_1": 0.4 * demand, "p227": 0.6 * demand + flow_leak,
-                      "p235": 5 + rng.normal(0, 0.2, len(t))}, index=t)
-    P = pd.DataFrame({f"n{i}": 60 - 0.05 * demand - 0.3 * flow_leak * (i % 3 == 0) + rng.normal(0, 0.05, len(t))
-                      for i in range(9)}, index=t)
+    F = pd.DataFrame(
+        {"PUMP_1": 0.4 * demand, "p227": 0.6 * demand + flow_leak, "p235": 5 + rng.normal(0, 0.2, len(t))}, index=t
+    )
+    P = pd.DataFrame(
+        {f"n{i}": 60 - 0.05 * demand - 0.3 * flow_leak * (i % 3 == 0) + rng.normal(0, 0.05, len(t)) for i in range(9)},
+        index=t,
+    )
     L = pd.DataFrame({"p100": flow_leak, "p200": 0.0}, index=t)
     for y in (2018, 2019):
         m = t.year == y
@@ -43,8 +46,9 @@ def test_reader_decimal_comma(tmp_path):
 
 def test_leak_events():
     t = pd.date_range("2019-01-01", periods=96, freq="h")
-    L = pd.DataFrame({"a": np.r_[np.zeros(10), np.full(86, 3.0)],
-                      "b": np.linspace(0, 2, 96), "c": np.zeros(96)}, index=t)
+    L = pd.DataFrame(
+        {"a": np.r_[np.zeros(10), np.full(86, 3.0)], "b": np.linspace(0, 2, 96), "c": np.zeros(96)}, index=t
+    )
     ev = bs.leak_events(L, t[0]).set_index("pipe")
     assert set(ev.index) == {"a", "b"}
     assert ev.loc["a", "kind"] == "abrupt" and not ev.loc["a", "pre_existing"]
@@ -69,6 +73,7 @@ def test_end_to_end_detects_abrupt_leak(tmp_path):
 def test_chance_control_counts():
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "leak_study"))
     import chance_control as cc
+
     starts = np.array([10, 50])
     k, d = cc.found(np.array([12, 49, 90]), starts, 7)
     assert k == 1 and d == [2]

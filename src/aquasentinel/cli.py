@@ -1,6 +1,9 @@
-import argparse, json
+import argparse
+import json
 from pathlib import Path
+
 from .engine import run_pipeline
+
 
 def main():
     parser = argparse.ArgumentParser(description="AquaSentinel synthetic water incident response simulator")
@@ -18,4 +21,6 @@ def main():
         path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
         print(f"Wrote {result['incident_count']} incident plans to {path}")
 
-if __name__ == "__main__": main()
+
+if __name__ == "__main__":
+    main()

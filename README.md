@@ -94,6 +94,19 @@ Sensitivity runs are in `leak_study/results/sensitivity/`. Kaggle CPU notebooks:
 Limits: one network and one year of test data, 19 new leaks; simple statistical detectors only; detection credited
 by the date of the alarm, not its location.
 
+## Use it: night-flow check for one meter
+
+```bash
+python -m aquasentinel.nightflow meter.csv --price 0.5 --reference-days 20
+```
+
+For a small utility, housing society, factory or farm with one logging flow meter (`time,flow` in m3/h). At night
+almost nobody uses water, so night flow is mostly leakage. Each night's median flow in the 02:00-05:00 window is
+compared with the previous 28 nights (median and MAD); two nights in a row more than 4 MADs above are flagged, with
+the excess flow, the water lost per day and its cost. Following the study, a flag is a reason to check, not a leak
+found: small leaks inside normal night variation are not claimed, and `--reference-days` reports how many flags the
+same rule gives on known-normal nights, its false-alarm rate on that meter.
+
 ## Research direction
 Study multi-agent coordination under scarce crew capacity, evidence uncertainty, public-health hazards, and equity constraints. The protocol in `docs/RESEARCH_PROTOCOL.md` defines baseline comparisons and evaluation metrics.
 

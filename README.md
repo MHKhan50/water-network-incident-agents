@@ -10,36 +10,7 @@ Version `0.1.0`
 
 AquaSentinel explores how agentic systems can help utilities triage synthetic reports of leaks, pressure loss, contamination alerts, and sensor anomalies. It is a research prototype, not an operational utility system.
 
-## What it does
-- Validates incident records and suppresses duplicate IDs without deleting source data.
-- Scores urgency using a transparent heuristic over loss, population impact, critical sites, recency, and evidence confidence.
-- Marks uncertain reports for review.
-- Proposes skill-matched crews while preventing automatic dispatch for contamination alerts or low-confidence reports.
-- Runs equity and safety checks and requires human approval for every action.
-- Exports a machine-readable benchmark report.
-
-## Six-agent workflow
-1. Intake & Deduplication Agent
-2. Risk Prioritisation Agent
-3. Evidence Confidence Agent
-4. Crew Dispatch Planning Agent
-5. Equity & Safety Audit Agent
-6. Human Review Gate (mandatory final control)
-
-## Quick start (macOS / Python 3.11)
-```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install -U pip
-python -m pip install -e ".[dev]"
-pytest -q
-```
-
-## Run
-```bash
-aquasentinel demo
-aquasentinel benchmark --output reports/benchmark.json
-```
+**Main finding (real data):** Headline detection rates mostly measure how often a detector alarms.
 
 ## Real-data study: leak detection on BattLeDIM
 
@@ -107,18 +78,48 @@ the excess flow, the water lost per day and its cost. Following the study, a fla
 found: small leaks inside normal night variation are not claimed, and `--reference-days` reports how many flags the
 same rule gives on known-normal nights, its false-alarm rate on that meter.
 
-## Research direction
-Study multi-agent coordination under scarce crew capacity, evidence uncertainty, public-health hazards, and equity constraints. The protocol in `docs/RESEARCH_PROTOCOL.md` defines baseline comparisons and evaluation metrics.
+## What it does
+- Validates incident records and suppresses duplicate IDs without deleting source data.
+- Scores urgency using a transparent heuristic over loss, population impact, critical sites, recency, and evidence confidence.
+- Marks uncertain reports for review.
+- Proposes skill-matched crews while preventing automatic dispatch for contamination alerts or low-confidence reports.
+- Runs equity and safety checks and requires human approval for every action.
+- Exports a machine-readable benchmark report.
+
+## Six-agent workflow
+1. Intake & Deduplication Agent
+2. Risk Prioritisation Agent
+3. Evidence Confidence Agent
+4. Crew Dispatch Planning Agent
+5. Equity & Safety Audit Agent
+6. Human Review Gate (mandatory final control)
+
+## Quick start (macOS / Python 3.11)
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -U pip
+python -m pip install -e ".[dev]"
+pytest -q
+```
+
+## Run
+```bash
+aquasentinel demo
+aquasentinel benchmark --output reports/benchmark.json
+```
 
 ## Safety and scope
 All data are fictional. No real locations, people, water-quality readings, or utility systems are represented. Scores are illustrative, not validated thresholds. Do not use this software to make real-world drinking-water, public-health, engineering, or emergency decisions. It has no live integrations and cannot dispatch crews or control infrastructure.
 
-## Repository
-Suggested GitHub repository: `aquasentinel-agenticops`
+## Limitations
 
-## Status
+- **Real-data study:** One network and one year of test data, 19 new leaks; simple statistical detectors only; detection credited by the date of the alarm, not its location.
+- **Prototype:** In the prototype, incidents are synthetic; urgency scores are transparent rules, not calibrated predictions.
 
-Version 0.1.0: research prototype plus a real-data study on BattLeDIM. 11 tests pass. In the prototype, incidents are synthetic; urgency scores are transparent rules, not calibrated predictions.
+## Roadmap
+
+Study multi-agent coordination under scarce crew capacity, evidence uncertainty, public-health hazards, and equity constraints. The protocol in `docs/RESEARCH_PROTOCOL.md` defines baseline comparisons and evaluation metrics.
 
 ## Development
 
@@ -131,6 +132,9 @@ make docker    # build the image and run the CLI
 ```
 
 Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
+
+## Repository
+Suggested GitHub repository: `aquasentinel-agenticops`
 
 ## Authors
 

@@ -22,6 +22,7 @@ Evidence gaps flagged per violation:
     dates          end date before begin date
     unknown_system violation for a PWSID missing from the systems file (entity link failed)
 """
+
 from __future__ import annotations
 
 import csv
@@ -31,8 +32,11 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
 
-CONCLUSION = re.compile(r"\b(water is (now )?(safe|unsafe|contaminated|clean)|safe to drink|unsafe to drink|"
-                        r"no risk|poses? (a |no )?(health )?risk|is compliant now|fully compliant)\b", re.I)
+CONCLUSION = re.compile(
+    r"\b(water is (now )?(safe|unsafe|contaminated|clean)|safe to drink|unsafe to drink|"
+    r"no risk|poses? (a |no )?(health )?risk|is compliant now|fully compliant)\b",
+    re.I,
+)
 
 
 def _date(s: str | None) -> date | None:
@@ -59,7 +63,7 @@ class Violation:
     end: date | None
     status: str
     rtc: date | None
-    actions: list[tuple[str, date | None, str]] = field(default_factory=list)   # (enforcement id, date, type)
+    actions: list[tuple[str, date | None, str]] = field(default_factory=list)  # (enforcement id, date, type)
     gaps: list[str] = field(default_factory=list)
 
 
@@ -72,12 +76,18 @@ def load(systems: Path, violations: Path) -> tuple[dict[str, dict], list[Violati
             key = (r["PWSID"].strip(), r["VIOLATION_ID"].strip())
             v = by_id.get(key)
             if v is None:
-                v = by_id[key] = Violation(key[0], key[1], r.get("VIOLATION_CODE", ""),
-                                           r.get("VIOLATION_CATEGORY_CODE", ""),
-                                           r.get("IS_HEALTH_BASED_IND", "").strip().upper() == "Y",
-                                           r.get("CONTAMINANT_CODE", ""), _date(r.get("NON_COMPL_PER_BEGIN_DATE")),
-                                           _date(r.get("NON_COMPL_PER_END_DATE")), r.get("VIOLATION_STATUS", ""),
-                                           _date(r.get("RTC_DATE")))
+                v = by_id[key] = Violation(
+                    key[0],
+                    key[1],
+                    r.get("VIOLATION_CODE", ""),
+                    r.get("VIOLATION_CATEGORY_CODE", ""),
+                    r.get("IS_HEALTH_BASED_IND", "").strip().upper() == "Y",
+                    r.get("CONTAMINANT_CODE", ""),
+                    _date(r.get("NON_COMPL_PER_BEGIN_DATE")),
+                    _date(r.get("NON_COMPL_PER_END_DATE")),
+                    r.get("VIOLATION_STATUS", ""),
+                    _date(r.get("RTC_DATE")),
+                )
             eid = (r.get("ENFORCEMENT_ID") or "").strip()
             if eid and eid not in {a[0] for a in v.actions}:
                 v.actions.append((eid, _date(r.get("ENFORCEMENT_DATE")), r.get("ENFORCEMENT_ACTION_TYPE_CODE", "")))
@@ -110,36 +120,51 @@ def unsupported(text: str) -> list[str]:
 
 def casefile(sysmap: dict[str, dict], violations: list[Violation], pwsid: str) -> str:
     s = sysmap.get(pwsid)
-    vs = sorted((v for v in violations if v.pwsid == pwsid), key=lambda v: (v.begin or date.min), reverse=True)
+    vs = sorted((v for v in violations if v.pwsid == pwsid), key=lambda v: v.begin or date.min, reverse=True)
     out = [f"# Compliance evidence case file: {pwsid}", ""]
     if s:
-        out.append(f"- FACT [{pwsid}, systems file] {s.get('PWS_NAME', '').strip()}; type "
-                   f"{s.get('PWS_TYPE_CODE', '')}; population served {s.get('POPULATION_SERVED_COUNT', '')}; "
-                   f"primary source {s.get('PRIMARY_SOURCE_CODE', '')}")
+        out.append(
+            f"- FACT [{pwsid}, systems file] {s.get('PWS_NAME', '').strip()}; type "
+            f"{s.get('PWS_TYPE_CODE', '')}; population served {s.get('POPULATION_SERVED_COUNT', '')}; "
+            f"primary source {s.get('PRIMARY_SOURCE_CODE', '')}"
+        )
     else:
         out.append(f"- QUESTION {pwsid} is not in the systems file: check the PWSID before using these records")
     health = [v for v in vs if v.health]
-    out += [f"- FACT {len(vs)} violation record(s) in the download, {len(health)} health-based", "", "## Violations", "",
-            "| Violation | Code | Contaminant | Health-based | Period | Status | RTC | Actions | Gaps |",
-            "|---|---|---|---|---|---|---|---|---|"]
+    out += [
+        f"- FACT {len(vs)} violation record(s) in the download, {len(health)} health-based",
+        "",
+        "## Violations",
+        "",
+        "| Violation | Code | Contaminant | Health-based | Period | Status | RTC | Actions | Gaps |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
     for v in vs:
         per = f"{v.begin or '?'} – {v.end or 'open'}"
         acts = "; ".join(f"{t} {d or '?'} ({e})" for e, d, t in v.actions) or "none"
-        out.append(f"| {v.vid} | {v.code} | {v.contaminant} | {'Y' if v.health else 'N'} | {per} | {v.status} | "
-                   f"{v.rtc or ''} | {acts} | {', '.join(v.gaps) or ''} |")
+        out.append(
+            f"| {v.vid} | {v.code} | {v.contaminant} | {'Y' if v.health else 'N'} | {per} | {v.status} | "
+            f"{v.rtc or ''} | {acts} | {', '.join(v.gaps) or ''} |"
+        )
     qs = [(v, g) for v in vs for g in v.gaps]
     out += ["", "## Questions for the reviewer", ""]
-    text = {"open": "no return-to-compliance date: is the violation still open?",
-            "no_action": "health-based with no enforcement action on record: was an action taken that is not shown?",
-            "slow_action": "first enforcement came late: check the timeline",
-            "rtc_mismatch": "status and return-to-compliance date disagree",
-            "dates": "the period ends before it begins: data entry error?",
-            "unknown_system": "PWSID not found among systems"}
+    text = {
+        "open": "no return-to-compliance date: is the violation still open?",
+        "no_action": "health-based with no enforcement action on record: was an action taken that is not shown?",
+        "slow_action": "first enforcement came late: check the timeline",
+        "rtc_mismatch": "status and return-to-compliance date disagree",
+        "dates": "the period ends before it begins: data entry error?",
+        "unknown_system": "PWSID not found among systems",
+    }
     out += [f"- QUESTION [{v.vid}] {text[g]}" for v, g in qs] or ["- none from the records"]
-    out += ["", "These records can be late or incomplete. This file makes no statement about current water quality; "
-            "that is for the regulator and the utility to judge from current sampling.", ""]
+    out += [
+        "",
+        "These records can be late or incomplete. This file makes no statement about current water quality; "
+        "that is for the regulator and the utility to judge from current sampling.",
+        "",
+    ]
     body = "\n".join(out)
-    if unsupported(body):                       # a record field itself carried conclusion wording
+    if unsupported(body):  # a record field itself carried conclusion wording
         raise ValueError(f"case file for {pwsid} contains an unsupported conclusion: {unsupported(body)}")
     return body
 
@@ -149,5 +174,9 @@ def summary(violations: list[Violation]) -> dict:
     for v in violations:
         for g in v.gaps:
             gaps[g] += 1
-    return {"violations": len(violations), "health_based": sum(v.health for v in violations),
-            "with_gaps": sum(bool(v.gaps) for v in violations), "gaps": dict(sorted(gaps.items()))}
+    return {
+        "violations": len(violations),
+        "health_based": sum(v.health for v in violations),
+        "with_gaps": sum(bool(v.gaps) for v in violations),
+        "gaps": dict(sorted(gaps.items())),
+    }

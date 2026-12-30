@@ -20,6 +20,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.command == "compliance":
         from . import compliance as c
+
         sysmap, vs = c.load(args.systems, args.violations)
         c.triage(sysmap, vs, args.slow_days)
         args.out.mkdir(parents=True, exist_ok=True)

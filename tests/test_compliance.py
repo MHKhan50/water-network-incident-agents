@@ -20,7 +20,7 @@ def test_rows_group_into_violations_with_their_actions():
 def test_gaps():
     _, vs = loaded()
     g = {v.vid: set(v.gaps) for v in vs}
-    assert g["V1002"] == {"rtc_mismatch"}                     # archived with no RTC date
+    assert g["V1002"] == {"rtc_mismatch"}  # archived with no RTC date
     assert g["V2001"] == {"open", "no_action"}
     assert g["V2002"] == {"open", "slow_action"}
     assert g["V3001"] == {"dates"}

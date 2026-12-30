@@ -78,6 +78,23 @@ the excess flow, the water lost per day and its cost. Following the study, a fla
 found: small leaks inside normal night variation are not claimed, and `--reference-days` reports how many flags the
 same rule gives on known-normal nights, its false-alarm rate on that meter.
 
+## Use it: compliance evidence triage (EPA ECHO SDWA records)
+
+`aquasentinel compliance` reads the two SDWA files from the [ECHO data downloads](https://echo.epa.gov/tools/data-downloads)
+(public water systems, and violations with enforcement), groups the rows back into violations and flags evidence gaps:
+open violations, health-based violations with no enforcement on record, slow first action, status and
+return-to-compliance dates that disagree, impossible periods, and violations whose PWSID is not in the systems file.
+For each flagged system it writes a case file in which every line is labelled FACT (copied from a record, with its id)
+or QUESTION (a gap for a reviewer). The case file never says whether water is safe, and a check rejects draft text
+that does: a compliance record is not proof of current water quality.
+
+```bash
+aquasentinel compliance --systems examples/compliance/SDWA_PUB_WATER_SYSTEMS.csv \
+  --violations examples/compliance/SDWA_VIOLATIONS_ENFORCEMENT.csv --out reports/compliance
+```
+
+The example files are synthetic (made-up PWSIDs) in the ECHO column layout; real downloads are not bundled.
+
 ## What it does
 - Validates incident records and suppresses duplicate IDs without deleting source data.
 - Scores urgency using a transparent heuristic over loss, population impact, critical sites, recency, and evidence confidence.

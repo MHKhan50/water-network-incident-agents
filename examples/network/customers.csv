@@ -1,0 +1,7 @@
+id,node,type,people
+H-1,J5,hospital,0
+CH-1,J6,care_home,40
+S-1,J5,school,300
+Homes-J5,J5,home,800
+Homes-J6,J6,home,500
+Homes-J3,J3,home,600

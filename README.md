@@ -169,3 +169,23 @@ Suggested GitHub repository: `aquasentinel-agenticops`
 **Muzammal Hussain**
 
 Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
+
+## Network tools for an incident
+
+```bash
+python -m aquasentinel.network_cli examples/network/town.inp --close P4,V1 \
+    --customers examples/network/customers.csv --hours 12 --complaints J5 --scada examples/network/scada.csv --out out
+```
+
+- reads EPANET `.inp` files (junctions, reservoirs, tanks, pipes, valves, coordinates)
+- a planning estimate of pressure at each junction (Hazen-Williams along the supplying path), before and after a
+  closure, and the junctions that lose supply when pipes or valves are closed
+- reads SCADA and meter files (long or wide CSV) and flags sudden pressure drops
+- points to the pipes most likely to explain a set of no-water or low-pressure complaints
+- checks water-quality results against common limits; a microbiological fail suggests a boil-water notice
+- affected customers with hospitals, dialysis and care homes first, a tanker plan (15 l/person/day minimum), a
+  repair order by benefit per hour
+- drafts of the customer notice and boil-water notice (English and Urdu), an event report for the compliance team
+  and an after-incident template; issuing them stays with the utility and the health authority
+- non-revenue water in the IWA water-balance sense, hours without water per area, a network map and an hours chart
+  in the four project colours

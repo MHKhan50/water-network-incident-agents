@@ -164,6 +164,18 @@ Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 ## Repository
 Suggested GitHub repository: `aquasentinel-agenticops`
 
+
+## Use it as an MCP server
+
+MCP (Model Context Protocol) is the open standard agents and AI apps use to find and call each other's tools.
+`aquasentinel-mcp` (or `python -m aquasentinel.mcp_server`) starts aquasentinel-agenticops as an MCP server over stdio, with no extra packages:
+its commands become tools that MUAVİN, other agents, or any MCP client can call. Commands that serve, send, publish
+or delete are not offered, so a person still takes those steps. A client configuration looks like:
+
+```json
+{"mcpServers": {"aquasentinel": {"command": "aquasentinel-mcp"}}}
+```
+
 ## Authors
 
 **Muzammal Hussain**

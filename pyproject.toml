@@ -15,6 +15,7 @@ dev = ["pytest>=8.0"]
 
 [project.scripts]
 aquasentinel = "aquasentinel.cli:main"
+aquasentinel-mcp = "aquasentinel.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
